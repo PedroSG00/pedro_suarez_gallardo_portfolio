@@ -1,8 +1,8 @@
 import type { MetadataRoute } from "next";
 
 import { routing } from "@/i18n/routing";
-import { getCanonicalUrl } from "@/lib/seo";
+import { getCanonicalUrls } from "@/lib/seo";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return routing.locales.map((locale) => ({ url: getCanonicalUrl(locale) }));
+  return getCanonicalUrls(routing.locales).map((url) => ({ url }));
 }

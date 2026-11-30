@@ -205,10 +205,10 @@ La misma fuente de origen y rutas se usa para evitar divergencias con los canoni
 
 | Área | Casos comprobados | RF |
 |---|---|---|
-| Construcción de canonical y alternativas | `en` y `es` generan URLs absolutas bajo el origen canónico; `x-default` apunta a `/en`; query y fragmento no alteran canonical. | RF-2, RF-3 |
+| Construcción de canonical y alternativas | `en` y `es` generan URLs absolutas bajo el origen canónico; `x-default` apunta al locale predeterminado; query y fragmento no alteran canonical. La lista de URLs canónicas refleja el conjunto de locales que recibe. | RF-2, RF-3, RF-5 |
 | Política de indexación | El origen exacto con `/en` o `/es` es indexable; `http`, `www`, otros hosts, `/`, rutas de error y locales desconocidos resultan `noindex`. | RF-4 |
 | Error de origen | Origen vacío o no interpretable falla de forma cerrada a `noindex`, sin producir una URL alternativa. | RF-2, RF-4 |
-| Datos localizados | Los mensajes contienen los textos aprobados y la paridad EN/ES no permite que falte una clave SEO. | RF-1, RF-7 |
+| Datos localizados | Los mensajes contienen los textos aprobados y la paridad EN/ES no permite que falte una clave SEO. La metadata rechaza un título o descripción ausente en el locale solicitado incluso si el otro idioma tiene ambos valores. | RF-1, RF-7 |
 
 ### 6.3 Tests e2e de navegador y respuestas
 

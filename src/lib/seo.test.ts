@@ -1,5 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { getCanonicalUrl, getLanguageAlternates, isIndexable } from "@/lib/seo";
+import {
+  getCanonicalUrl,
+  getCanonicalUrls,
+  getLanguageAlternates,
+  getRequiredSeoMetadata,
+  isIndexable,
+} from "@/lib/seo";
 
 describe("home SEO URLs", () => {
   it.each([
@@ -23,6 +29,51 @@ describe("home SEO URLs", () => {
       expect(() => getCanonicalUrl(locale)).toThrow(RangeError);
     },
   );
+});
+
+describe("required localized SEO messages", () => {
+  const english = {
+    title: "English SEO title",
+    description: "English SEO description",
+  };
+
+  it("uses only the requested locale when both translations are present", () => {
+    expect(
+      getRequiredSeoMetadata("es", {
+        en: english,
+        es: {
+          title: "Título SEO en español",
+          description: "Descripción SEO en español",
+        },
+      }),
+    ).toEqual({
+      title: "Título SEO en español",
+      description: "Descripción SEO en español",
+    });
+  });
+
+  it.each([
+    ["title", { description: "Descripción SEO en español" }],
+    ["description", { title: "Título SEO en español" }],
+  ])("rejects a missing Spanish %s instead of falling back to English", (_field, spanish) => {
+    expect(() =>
+      getRequiredSeoMetadata("es", {
+        en: english,
+        es: spanish,
+      }),
+    ).toThrow('Missing required SEO metadata for locale "es"');
+  });
+});
+
+describe("sitemap URL set", () => {
+  it("reflects the supplied set of indexable locales", () => {
+    expect(getCanonicalUrls(["es"])).toEqual(["https://pedrosuarez.dev/es"]);
+    expect(getCanonicalUrls(["en", "es", "fr"])).toEqual([
+      "https://pedrosuarez.dev/en",
+      "https://pedrosuarez.dev/es",
+      "https://pedrosuarez.dev/fr",
+    ]);
+  });
 });
 
 describe("page indexability", () => {

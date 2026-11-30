@@ -11,7 +11,11 @@ import Hero from '@/components/sections/Hero/Hero';
 import Stack from '@/components/sections/Stack/Stack';
 import Work from '@/components/sections/Work/Work';
 import { routing } from '@/i18n/routing';
-import { getCanonicalUrl, getLanguageAlternates } from '@/lib/seo';
+import {
+  getCanonicalUrl,
+  getLanguageAlternates,
+  getRequiredSeoMetadata,
+} from '@/lib/seo';
 
 const SECTIONS = {
   about: About,
@@ -27,8 +31,12 @@ export async function generateMetadata({ params }: PageProps<'/[locale]'>): Prom
   }
 
   const t = await getTranslations({ locale, namespace: 'seo' });
-  const title = t('title');
-  const description = t('description');
+  const { title, description } = getRequiredSeoMetadata(locale, {
+    [locale]: {
+      title: t.has('title') ? t('title') : undefined,
+      description: t.has('description') ? t('description') : undefined,
+    },
+  });
   const canonical = getCanonicalUrl(locale);
 
   return {
