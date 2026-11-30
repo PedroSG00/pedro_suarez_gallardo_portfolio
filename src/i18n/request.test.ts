@@ -1,5 +1,6 @@
 import { describe, expect, test, vi } from 'vitest';
 import { hasLocale } from 'next-intl';
+import { locale as rootLocale } from 'next/root-params';
 
 vi.mock('next-intl', () => ({
   hasLocale: vi.fn(() => true),
@@ -14,7 +15,9 @@ vi.mock('next/root-params', () => ({
 }));
 
 vi.mock('next/navigation', () => ({
-  notFound: vi.fn(),
+  notFound: vi.fn(() => {
+    throw new Error('Not found');
+  }),
 }));
 
 describe('request', () => {
@@ -23,16 +26,28 @@ describe('request', () => {
     expect(getRequestConfig).toBeDefined();
   });
 
-  test('resolves locale and returns messages', async () => {
+  test('loads messages from the route locale without reading the request locale', async () => {
     const { default: configFn } = await import('./request');
-    const result = await configFn({ requestLocale: Promise.resolve('en') });
-    expect(result.locale).toBe('en');
+    vi.mocked(rootLocale).mockResolvedValueOnce('es');
+    const result = await configFn({
+      get requestLocale(): Promise<string | undefined> {
+        throw new Error('Request locale must not be read for a localized route');
+      },
+    });
+    expect(result.locale).toBe('es');
     expect(result.messages).toBeDefined();
   });
 
-  test('calls notFound for unsupported locale', async () => {
+  test('honors an explicit locale override', async () => {
+    const { default: configFn } = await import('./request');
+    const result = await configFn({ locale: 'es', requestLocale: Promise.resolve('en') });
+    expect(result.locale).toBe('es');
+  });
+
+  test('calls notFound for an unsupported route locale', async () => {
+    vi.mocked(rootLocale).mockResolvedValueOnce('fr');
     vi.mocked(hasLocale).mockReturnValueOnce(false);
     const { default: configFn } = await import('./request');
-    await expect(configFn({ requestLocale: Promise.resolve('fr') })).rejects.toThrow();
+    await expect(configFn({ requestLocale: Promise.resolve('en') })).rejects.toThrow('Not found');
   });
 });

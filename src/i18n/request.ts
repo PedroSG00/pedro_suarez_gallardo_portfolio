@@ -5,9 +5,8 @@ import { getRequestConfig } from 'next-intl/server';
 
 import { routing } from '@/i18n/routing';
 
-export default getRequestConfig(async ({ requestLocale }) => {
-  const requestedLocale = await requestLocale;
-  const candidate = requestedLocale ?? (await rootLocale());
+export default getRequestConfig(async (params) => {
+  const candidate = params.locale ?? (await rootLocale()) ?? (await params.requestLocale);
 
   if (!hasLocale(routing.locales, candidate)) {
     notFound();

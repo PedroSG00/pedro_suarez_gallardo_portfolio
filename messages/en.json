@@ -1,4 +1,8 @@
 {
+  "seo": {
+    "title": "Pedro Suárez Gallardo — Full-stack developer",
+    "description": "I build real-time, data-heavy web products with React, TypeScript and Node.js. Portfolio and contact."
+  },
   "shared": {
     "nav": {
       "home": "Home",

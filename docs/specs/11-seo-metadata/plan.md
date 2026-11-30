@@ -242,6 +242,6 @@ La misma fuente de origen y rutas se usa para evitar divergencias con los canoni
 | RF-6 | Instrucciones de rastreo | 4.5 | 6.3 y 6.4 |
 | RF-7 | Catálogos, metadata localizada e imagen compartida | 3.1, 4.1, 4.6 | 6.2, 6.3 y 6.4 |
 
-## 8. Riesgo previo a la implementación
+## 8. Riesgo resuelto: prerenderizado de las portadas
 
-La última salida de build disponible clasificó `/[locale]` como renderizado dinámico, aunque la Constitución exige metadata por idioma y generación estática. La implementación de esta spec no deberá añadir APIs dependientes de la petición a la metadata. Antes de darla por terminada, hay que verificar la clasificación del build y resolver o documentar esta discrepancia preexistente; no se debe atribuir automáticamente a la spec 11.
+La salida inicial de build clasificaba `/[locale]` como renderizado dinámico porque la configuración de `next-intl` podía leer el locale de la petición. En T1 se ajustó la resolución para priorizar el locale explícito de la ruta. El build final prerenderiza `/en` y `/es` como HTML estático; `e2e/seo/seo-prerender.spec.ts` confirma que ambas portadas muestran su idioma con JavaScript desactivado y que `/` conserva la negociación existente.

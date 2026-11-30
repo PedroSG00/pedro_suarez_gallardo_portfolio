@@ -17,8 +17,8 @@ Fuera de alcance por ahora: sección de proyectos y ruta `/projects/[slug]` (fut
 - [x] 07 About
 - [x] 08 Work
 - [x] 09 Stack
-- [ ] 10 Contact y enlaces del footer
-- [ ] 11 SEO y metadatos
+- [x] 10 Contact y enlaces del footer
+- [x] 11 SEO y metadatos
 - [ ] 12 Pasada de accesibilidad y rendimiento
 - [ ] 13 Lanzamiento
 
@@ -34,8 +34,8 @@ Fuera de alcance por ahora: sección de proyectos y ruta `/projects/[slug]` (fut
 | 07 | `07-about` | Frase invertida que se ilumina palabra a palabra, valores como etiquetas, foto de perfil | 05, 06 | Contenido solo de `messages/`; el efecto degrada a texto estático |
 | 08 | `08-work` | Cinco filas de resultado con número tabular, inversión en hover, etiquetas de tecnología desde `content/` | 05, 06 | Añadir o quitar una fila es solo datos |
 | 09 | `09-stack` | Canvas de cartas tecnológicas flotantes con switch 2D/3D de transición natural y casillero central informativo; frontend primero, contenido desde `content/stack.ts` | 05 | ✅ Completada: RF-1–RF-9 y RF-4a, gates verificados e integrada en el PR #23 |
-| 10 | `10-contact-footer-links` | Titular gigante con `clip`, email como enlace enorme, LinkedIn, GitHub y CV por idioma | 05 | Enlaces verificados; CV EN y ES correctos |
-| 11 | `11-seo-metadata` | Metadatos por idioma, `hreflang`, sitemap, robots, imagen OG generada desde el diseño | 06–10 | Metadatos correctos en ambos idiomas |
+| 10 | `10-contact-footer-links` | Titular gigante con `clip`, email como enlace enorme, LinkedIn, GitHub y CV por idioma | 05 | ✅ Completada: T1–T8, RF-1–RF-8 y gates verificados |
+| 11 | `11-seo-metadata` | Metadatos por idioma, `hreflang`, sitemap, robots, imagen OG generada desde el diseño | 06–10 | ✅ Completada: T1–T9; portadas estáticas y gates verificados |
 | 12 | `12-a11y-perf-pass` | Contraste, teclado, lectores de pantalla, reduced-motion, LCP, soporte de `animation-timeline` en Safari y Firefox y decisión sobre el fallback | 01–11 | Lighthouse 95+ en todas las categorías; fallback decidido |
 | 13 | `13-launch` | Despliegue estático, dominio, enlaces del README | 12 | Sitio en producción y README completado |
 
