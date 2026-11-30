@@ -36,20 +36,18 @@ describe("required localized SEO messages", () => {
     title: "English SEO title",
     description: "English SEO description",
   };
+  const spanish = {
+    title: "Título SEO en español",
+    description: "Descripción SEO en español",
+  };
 
   it("uses only the requested locale when both translations are present", () => {
     expect(
       getRequiredSeoMetadata("es", {
         en: english,
-        es: {
-          title: "Título SEO en español",
-          description: "Descripción SEO en español",
-        },
+        es: spanish,
       }),
-    ).toEqual({
-      title: "Título SEO en español",
-      description: "Descripción SEO en español",
-    });
+    ).toEqual(spanish);
   });
 
   it.each([
@@ -62,6 +60,18 @@ describe("required localized SEO messages", () => {
         es: spanish,
       }),
     ).toThrow('Missing required SEO metadata for locale "es"');
+  });
+
+  it.each([
+    ["title", { description: "English SEO description" }],
+    ["description", { title: "English SEO title" }],
+  ])("rejects a missing English %s instead of falling back to Spanish", (_field, incompleteEnglish) => {
+    expect(() =>
+      getRequiredSeoMetadata("en", {
+        en: incompleteEnglish,
+        es: spanish,
+      }),
+    ).toThrow('Missing required SEO metadata for locale "en"');
   });
 });
 
