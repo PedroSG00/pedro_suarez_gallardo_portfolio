@@ -1,7 +1,6 @@
-import { Metadata } from 'next';
 import { locale } from 'next/root-params';
 import { hasLocale, NextIntlClientProvider } from 'next-intl';
-import { getMessages, getTranslations, setRequestLocale } from 'next-intl/server';
+import { getMessages, setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import { themeScript } from '@/lib/theme-script';
 import { THEME_STORAGE_KEY } from '@/lib/theme';
@@ -19,11 +18,6 @@ const geistMono = Geist_Mono({
   variable: '--font-geist-mono',
   subsets: ['latin'],
 });
-
-export async function generateMetadata(): Promise<Metadata> {
-  const t = await getTranslations('hero');
-  return { title: `${t('name')} — ${t('role')}` };
-}
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));

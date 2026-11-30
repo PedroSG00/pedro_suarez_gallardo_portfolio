@@ -4,6 +4,7 @@ import createMiddleware from 'next-intl/middleware';
 import type { Locale } from '@/lib/locale';
 import { COOKIE_NAME } from '@/lib/cookie-locale';
 import { resolveLocaleForRoot } from '@/lib/resolve-locale';
+import { isIndexable } from '@/lib/seo';
 import { routing } from '@/i18n/routing';
 import enMessages from '../messages/en.json';
 
@@ -14,15 +15,11 @@ function isLocale(segment: string): segment is Locale {
   return (['en', 'es'] as Locale[]).includes(segment as Locale);
 }
 
-export function proxy(request: NextRequest) {
-  const pathname = request.nextUrl.pathname;
-  const lowercased = pathname.toLowerCase();
-  const normalized = lowercased.replace(/\/$/, '') || '/';
-
+function routeRequest(request: NextRequest, normalized: string, needsCaseRedirect: boolean) {
   // Redirect only for case changes (e.g. /EN → /en). Trailing slashes are
   // handled by next-intl middleware internally (rewrite, not redirect) to
   // avoid redirect loops such as /es/ → /es → /es/.
-  if (lowercased !== pathname) {
+  if (needsCaseRedirect) {
     const url = request.nextUrl.clone();
     url.pathname = normalized;
     return NextResponse.redirect(url);
@@ -72,6 +69,22 @@ export function proxy(request: NextRequest) {
   return NextResponse.next();
 }
 
+export function proxy(request: NextRequest) {
+  const { pathname, protocol } = request.nextUrl;
+  const lowercased = pathname.toLowerCase();
+  const normalized = lowercased.replace(/\/$/, '') || '/';
+  const response = routeRequest(request, normalized, lowercased !== pathname);
+
+  // Next.js can use the server's listen address in nextUrl; use the incoming authority.
+  const host = request.headers.get('host')?.toLowerCase();
+  const origin = host ? `${protocol}//${host}` : '';
+  if (!isIndexable(origin, normalized)) {
+    response.headers.set('X-Robots-Tag', 'noindex');
+  }
+
+  return response;
+}
+
 export const config = {
-  matcher: ['/((?!api|_next|.*\\..*).*)'],
+  matcher: ['/((?!api|_next|opengraph-image$|.*\\..*).*)'],
 };

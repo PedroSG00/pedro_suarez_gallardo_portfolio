@@ -9,7 +9,8 @@ export interface SiteData {
   portraitSrc: string;
 }
 
-export const SITE: SiteData = {
+export const SITE: SiteData & { readonly canonicalOrigin: string } = {
+  canonicalOrigin: "https://pedrosuarez.dev",
   name: 'Pedro Suárez Gallardo',
   email: 'suarezgallardopedro@gmail.com',
   githubUrl: 'https://github.com/PedroSG00',
