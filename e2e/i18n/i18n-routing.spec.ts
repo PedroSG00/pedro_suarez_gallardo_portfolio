@@ -19,7 +19,7 @@ test.describe('i18n routing', () => {
     page.on('pageerror', (error) => collectHydrationError(error.message));
 
     await page.goto('/en?source=portfolio#about');
-    await expect(page.getByRole('button', { name: 'Español' })).toHaveAttribute(
+    await expect(page.getByRole('button', { name: 'EN: Switch to Spanish' })).toHaveAttribute(
       'href',
       '/es?source=portfolio#about',
     );
@@ -41,20 +41,26 @@ test.describe('i18n routing', () => {
     page.on('pageerror', (error) => captureScriptWarning(error.message));
 
     await page.goto('/en');
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+    await expect(page.locator('body')).toHaveAttribute('lang', 'en-GB');
     await expect(page.locator('head script#theme-bootstrap')).toHaveAttribute(
       'type',
       'text/javascript',
     );
     const initialTimeOrigin = await page.evaluate(() => performance.timeOrigin);
-    await page.getByRole('button', { name: 'Español' }).click();
+    await page.getByRole('button', { name: 'EN: Switch to Spanish' }).click();
     await expect(page).toHaveURL(/\/es$/);
+    await expect(page.locator('html')).toHaveAttribute('lang', 'es');
+    await expect(page.locator('body')).toHaveAttribute('lang', 'es-ES');
     await expect.poll(() => page.evaluate(() => performance.timeOrigin)).toBe(initialTimeOrigin);
     await expect(page.locator('head script#theme-bootstrap')).toHaveAttribute(
       'type',
       'text/plain',
     );
-    await page.getByRole('button', { name: 'English' }).click();
+    await page.getByRole('button', { name: 'ES: Cambiar a inglés' }).click();
     await expect(page).toHaveURL(/\/en$/);
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+    await expect(page.locator('body')).toHaveAttribute('lang', 'en-GB');
     await expect.poll(() => page.evaluate(() => performance.timeOrigin)).toBe(initialTimeOrigin);
 
     expect(scriptErrors).toEqual([]);
@@ -205,22 +211,24 @@ test.describe('i18n routing', () => {
 
   test('changing language from /es#contact preserves fragment', async ({ page }) => {
     await page.goto('/es#contact');
-    await page.getByRole('button', { name: 'English' }).click();
+    await page.getByRole('button', { name: 'ES: Cambiar a inglés' }).click();
     await expect(page).toHaveURL(/en#contact/);
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en');
     await expect(page.locator('body')).toContainText('Full-stack developer');
   });
 
   test('changing language from /en?utm_source=linkedin preserves query', async ({ page }) => {
     await page.goto('/en?utm_source=linkedin');
-    await page.getByRole('button', { name: 'Español' }).click();
+    await page.getByRole('button', { name: 'EN: Switch to Spanish' }).click();
     await expect(page).toHaveURL(/es\?utm_source=linkedin/);
+    await expect(page.locator('html')).toHaveAttribute('lang', 'es');
     await expect(page.locator('body')).toContainText('Desarrollador full-stack');
   });
 
   test('changing language does not mix English and Spanish', async ({ page }) => {
     await page.goto('/en');
     await expect(page.locator('body')).toContainText('Full-stack developer');
-    await page.getByRole('button', { name: 'Español' }).click();
+    await page.getByRole('button', { name: 'EN: Switch to Spanish' }).click();
     await expect(page.locator('body')).toContainText('Desarrollador full-stack');
     await expect(page.locator('body')).not.toContainText('Full-stack developer');
   });
@@ -231,13 +239,13 @@ test.describe('i18n routing', () => {
     expect(page.url()).toContain('/en/unknown');
     await expect(page.locator('body')).toContainText('Not found');
     await expect(page.locator('body')).toContainText('This page does not exist.');
-    await expect(page.getByRole('button', { name: 'Español' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'EN: Switch to Spanish' })).toBeVisible();
   });
 
   test('changing language from /en/unknown preserves path to Spanish', async ({ page }) => {
     const response = await page.goto('/en/unknown');
     expect(response?.status()).toBe(404);
-    await page.getByRole('button', { name: 'Español' }).click();
+    await page.getByRole('button', { name: 'EN: Switch to Spanish' }).click();
     await expect(page).toHaveURL(/es\/unknown/);
     expect(page.url()).toContain('/es/unknown');
     expect(response?.status()).toBe(404);
@@ -248,7 +256,7 @@ test.describe('i18n routing', () => {
   test('changing language from /es/unknown preserves path to English', async ({ page }) => {
     const response = await page.goto('/es/unknown');
     expect(response?.status()).toBe(404);
-    await page.getByRole('button', { name: 'English' }).click();
+    await page.getByRole('button', { name: 'ES: Cambiar a inglés' }).click();
     await expect(page).toHaveURL(/en\/unknown/);
     expect(page.url()).toContain('/en/unknown');
     await expect(page.locator('body')).toContainText('Not found');
@@ -257,7 +265,7 @@ test.describe('i18n routing', () => {
 
   test('changing language from /en/unknown preserves query and fragment', async ({ page }) => {
     await page.goto('/en/unknown?utm_source=x#y');
-    await page.getByRole('button', { name: 'Español' }).click();
+    await page.getByRole('button', { name: 'EN: Switch to Spanish' }).click();
     await expect(page).toHaveURL(/es\/unknown\?utm_source=x#y/);
     expect(page.url()).toContain('/es/unknown?utm_source=x#y');
   });

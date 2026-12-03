@@ -1,4 +1,4 @@
-import Image from 'next/image';
+import { getImageProps } from 'next/image';
 import type { StackCategoryId, StackTechnologyId } from '@/content/stack';
 import Reveal from '@/components/ui/Reveal/Reveal';
 import { isStackTechnologyEnabled, type StackState } from '@/lib/stack/stack-state';
@@ -29,6 +29,25 @@ type Props = {
   onSelect: (id: StackTechnologyId) => void;
 };
 
+function keepSelectionInView(button: HTMLButtonElement) {
+  requestAnimationFrame(() => {
+    if (document.activeElement !== button) return;
+    const { left, top, width, height } = button.getBoundingClientRect();
+    const hit = document.elementFromPoint(left + width / 2, top + height / 2);
+    if (!button.contains(hit)) {
+      button.scrollIntoView({ block: 'end', inline: 'nearest', behavior: 'instant' });
+    }
+  });
+}
+
+function StackBrandMark({ src }: { src: string }) {
+  const { props } = getImageProps({ src, alt: '', width: 48, height: 32, unoptimized: true });
+
+  // These local SVGs use the native image props without adding Image state to every card.
+  // eslint-disable-next-line @next/next/no-img-element
+  return <img {...props} alt="" aria-hidden="true" role="img" data-stack-brand-mark className="h-8 w-12 shrink-0 object-contain" />;
+}
+
 export default function StackTechnologyList({ id, groups, state, interactive, flatView, onSelect }: Props) {
   return (
     <div id={id} data-stack-accessible-list={!flatView} data-stack-list-interactive={interactive}>
@@ -49,17 +68,7 @@ export default function StackTechnologyList({ id, groups, state, interactive, fl
                     className="min-w-0 wrap-anywhere"
                   >
                     <div className="flex items-center gap-3">
-                      <Image
-                        src={flatView ? technology.flatMark : technology.brandMark}
-                        alt=""
-                        aria-hidden="true"
-                        role="img"
-                        width={48}
-                        height={32}
-                        unoptimized
-                        data-stack-brand-mark
-                        className="h-8 w-12 shrink-0 object-contain"
-                      />
+                      <StackBrandMark src={flatView ? technology.flatMark : technology.brandMark} />
                       <span data-stack-technology-name>
                         {interactive ? (
                           <button
@@ -68,7 +77,11 @@ export default function StackTechnologyList({ id, groups, state, interactive, fl
                             aria-pressed={state.selectedId === technology.id}
                             disabled={!enabled}
                             data-stack-select
-                            onClick={() => onSelect(technology.id)}
+                            onClick={(event) => {
+                              onSelect(technology.id);
+                              // The inspector can grow above the focused button after selection.
+                              if (event.detail === 0) keepSelectionInView(event.currentTarget);
+                            }}
                           >
                             {technology.name}
                           </button>

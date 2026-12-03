@@ -70,7 +70,7 @@ for (const locale of STACK_LOCALES) {
       await expect(detail).toContainText(technologies.typescript.description);
     });
 
-    test('disabled cards stay put and dropping elsewhere keeps both the new position and the old selection', async ({
+    test('disabled cards stay put and dropping outside the slot restores the composition and selection', async ({
       page,
     }) => {
       const { stack, detail, canvas } = await openStackScene(page, locale);
@@ -98,9 +98,8 @@ for (const locale of STACK_LOCALES) {
       await page.mouse.move(current(destination).x, current(destination).y, { steps: 4 });
       await page.mouse.up();
       await expect(detail).toContainText(technologies.typescript.description);
+      await expect.poll(async () => (await readStackCardBounds(canvas)).react).toEqual(reactStart);
       await page.mouse.click(current(reactStart).x, current(reactStart).y);
-      await expect(detail).toContainText(technologies.typescript.description);
-      await page.mouse.click(current(destination).x, current(destination).y);
       await expect(detail).toContainText(technologies.react.description);
     });
 

@@ -89,8 +89,8 @@ for (const locale of STACK_LOCALES) {
     }) => {
       await selectIn3D(await openStackScene(page, locale));
       const [alternateLocale, languageSwitch] = locale === 'en'
-        ? ['es', 'Español'] as const
-        : ['en', 'English'] as const;
+        ? ['es', 'EN: Switch to Spanish'] as const
+        : ['en', 'ES: Cambiar a inglés'] as const;
       await page.getByRole('button', { name: languageSwitch }).click();
       await expect(page).toHaveURL(new RegExp(`/${alternateLocale}#stack$`));
       await expectInitialState(stackControls(page, alternateLocale));

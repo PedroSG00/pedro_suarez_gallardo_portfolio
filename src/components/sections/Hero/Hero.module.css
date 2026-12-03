@@ -1,15 +1,14 @@
 /* RF-8: full-width name. ID/attribute selectors apply from the first frame
    of server-rendered HTML, without relying on the client-applied CSS module
    hash. Size comes from --text-hero-name, driven by the grid gutter, fill
-   ratio and divisor. The longest line defines block width; cursor space is
-   reserved in padding and does not add to that line. */
+   ratio and divisor. The longest line defines block width at default
+   settings; enlarged or respaced text can wrap within the grid gutter. */
 
 #hero-name {
   display: block;
   width: max-content;
-  white-space: nowrap;
-  /* Preserve the one-word-per-line lockup while keeping its longest line
-     inside the grid gutter when rem-based text sizing is enlarged. */
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
   font-size: min(
     calc(var(--text-hero-name) * var(--hero-name-scale)),
     calc((100vw - 2 * var(--grid-gutter)) / 5.5)
@@ -19,14 +18,15 @@
   font-variant-numeric: tabular-nums;
   margin: 0;
   position: relative;
-  /* reserved space for the cursor; not part of the longest line */
-  padding-inline-end: calc(var(--cursor-width) * 1em);
+  /* Keep the decorative cursor in bounds, including after a wrapped line. */
+  padding-inline-end: calc((var(--cursor-width) + var(--cursor-gap)) * 1em);
 }
 
 #hero-name > span[data-hero-line] {
-  /* one word per line, left-aligned, content width */
+  /* Keep the three-line lockup whenever each name fits. */
   display: block;
   width: max-content;
+  max-inline-size: 100%;
 }
 
 #hero-name > span[data-hero-line]:last-of-type {
@@ -75,18 +75,18 @@
   animation-delay: 200ms;
 }
 
-/* RF-9: decorative blinking cursor, 1 s cycle, visible for 50%. */
+/* RF-9: four 1 s cycles at 50% visibility, then steady (WCAG 2.2.2). */
 @keyframes hero-cursor-blink {
-  0%, 50% {
+  0%, 100% {
     opacity: 1;
   }
-  50.01%, 100% {
+  50% {
     opacity: 0;
   }
 }
 
 #hero-name [data-hero-cursor] {
-  animation: hero-cursor-blink var(--cursor-duration) steps(2, jump-start) infinite both;
+  animation: hero-cursor-blink var(--cursor-duration) step-end 4 both;
 }
 
 /* RF-10: the hero defines the view timeline for outline and parallax. */
@@ -158,9 +158,9 @@ section[aria-labelledby="hero-name"] {
   }
 }
 
-/* Fallback: reduced motion → no entry, no blink, no outline,
+/* Fallback: reduced motion or no scripting → no entry, no blink, no outline,
    no parallax; static visible cursor. */
-@media (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: reduce), (scripting: none) {
   #hero-name {
     padding-block-end: 0;
     animation: none !important;

@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { STACK_CATEGORIES, STACK_TECHNOLOGIES } from '@/content/stack';
-import { stackControls, STACK_LOCALES } from './stack.helpers';
+import { readEffectiveOpacity, stackControls, STACK_LOCALES } from './stack.helpers';
 
 for (const locale of STACK_LOCALES) {
   test.describe(`/${locale}: Stack without JavaScript`, () => {
@@ -35,10 +35,11 @@ for (const locale of STACK_LOCALES) {
         );
       }
 
-      const reveals = stack.locator('[data-reveal-root]');
-      await expect(reveals).toHaveCount(STACK_CATEGORIES.length);
-      for (const reveal of await reveals.all()) {
-        await expect(reveal).toHaveCSS('opacity', '1');
+      const headings = stack.getByRole('heading');
+      await expect(headings).toHaveCount(STACK_CATEGORIES.length + 1);
+      for (const heading of await headings.all()) {
+        await expect(heading).toBeVisible();
+        await expect.poll(() => readEffectiveOpacity(heading)).toBe(1);
       }
 
       await expect(stack.locator('canvas')).toHaveCount(0);

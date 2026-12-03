@@ -349,7 +349,7 @@
 
 - T1–T7 constan hechas con sus ejecuciones finales en verde. Los rojos históricos de tests primero y el bloqueo anterior de T5 permanecen documentados, no abiertos: T5 registra su resolución autorizada y T8 vuelve a ejecutar toda la suite sin fallos.
 - La aprobación explícita de T4 y la autorización adicional limitada de T5 constan en sus apartados. No se detectan dudas abiertas ni bloqueos transversales pendientes dentro de T8.
-- La evidencia de navegador es Chromium; la ausencia de soporte de scroll se simula sobre el CSS servido. No acredita una ejecución nativa en Safari/Firefox ni hardware híbrido físico. Estas limitaciones no bloquean los criterios de esta spec; permanecen para la fase de pulido multiplataforma.
+- La evidencia de navegador es Chromium; la ausencia de soporte de scroll se simula sobre el CSS servido. No acredita una ejecución nativa en Safari/Firefox ni hardware híbrido físico. Estas limitaciones no bloquean los criterios de esta spec. La spec 12 comprueba Firefox estable real y el fallback por separado; Safari queda sin verificar.
 - Verificación independiente final: `pnpm test` (490/490, 44 archivos) y `pnpm test:e2e --workers=2` (306/306, Chromium) pasan sin reintentos. La auditoría requisito por requisito confirma cobertura observable y resultados verdes para RF-1–RF-6; los criterios de finalización y el brief aprobado quedan satisfechos.
 - `git diff --check` pasa. **Cierre:** Work queda completada; todos los requisitos funcionales y no funcionales definidos para esta spec cuentan con evidencia en verde.
 

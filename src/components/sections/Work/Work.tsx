@@ -34,11 +34,13 @@ export default function Work() {
                   <Heading level={4}>{t(`items.${id}.title`)}</Heading>
                   <div data-work-details className="grid min-w-0 gap-4">
                     <p className="max-w-prose text-body">{t(`items.${id}.result`)}</p>
-                    <div data-work-technologies className="flex flex-wrap gap-2">
+                    <ul data-work-technologies role="list" className="flex list-none flex-wrap gap-2">
                       {technologies.map((technology) => (
-                        <Tag key={technology}>{technology}</Tag>
+                        <li key={technology}>
+                          <Tag>{technology}</Tag>
+                        </li>
                       ))}
-                    </div>
+                    </ul>
                   </div>
                 </div>
               </Reveal>

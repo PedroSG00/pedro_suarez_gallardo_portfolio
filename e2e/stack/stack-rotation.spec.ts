@@ -50,9 +50,11 @@ test.describe('Stack 3D rotation', () => {
     await page.mouse.move(start.x, start.y);
     await page.mouse.down();
     await page.mouse.move(destination.x, destination.y, { steps: 5 });
-    await page.mouse.up();
     expect(await readOrientation(canvas)).toEqual(initial);
     await expect.poll(async () => (await readStackCardBounds(canvas)).react.x).not.toBe(react.x);
+    await page.mouse.up();
+    expect(await readOrientation(canvas)).toEqual(initial);
+    await expect.poll(async () => (await readStackCardBounds(canvas)).react).toEqual(react);
 
     const background = await findEmptyPoint(canvas);
     await page.mouse.move(background.x, background.y);

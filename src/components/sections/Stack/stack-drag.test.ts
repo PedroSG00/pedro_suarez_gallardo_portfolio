@@ -6,7 +6,7 @@ function createGesture() {
   const actions = {
     pick: vi.fn(() => 'React'),
     move: vi.fn(),
-    drop: vi.fn(),
+    drop: vi.fn(() => true),
     select: vi.fn(),
     reset: vi.fn(),
   };
@@ -26,6 +26,18 @@ test.each([
   send('pointerup', { clientX: movement });
   expect(actions[action]).toHaveBeenCalledOnce();
   expect(actions[not]).not.toHaveBeenCalled();
+  expect(actions.reset).not.toHaveBeenCalled();
+  binding.dispose();
+});
+
+test('release on a rejected drop restores the card without selecting it', () => {
+  const { actions, binding, send } = createGesture();
+  actions.drop.mockReturnValueOnce(false);
+  send('pointerdown');
+  send('pointermove', { clientX: 10 });
+  send('pointerup', { clientX: 10 });
+  expect(actions.reset).toHaveBeenCalledExactlyOnceWith('React');
+  expect(actions.select).not.toHaveBeenCalled();
   binding.dispose();
 });
 

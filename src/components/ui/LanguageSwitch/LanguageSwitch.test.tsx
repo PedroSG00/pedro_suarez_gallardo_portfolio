@@ -70,7 +70,7 @@ describe('LanguageSwitch (toggler)', () => {
     expect(screen.getByRole('button')).toHaveAttribute('aria-pressed', 'false');
   });
 
-  test('aria-label announces the language to switch to', () => {
+  test('the accessible name starts with the visible code and announces a custom destination', () => {
     renderWithIntl(
       <LanguageSwitch
         locale="es"
@@ -78,10 +78,8 @@ describe('LanguageSwitch (toggler)', () => {
         ariaLabelEs="Cambiar a español"
       />
     );
-    expect(screen.getByRole('button')).toHaveAttribute(
-      'aria-label',
-      'Switch to English'
-    );
+    const button = screen.getByRole('button', { name: /^ES\b.*Switch to English$/ });
+    expect(button).toHaveTextContent('ES');
   });
 
   test('navigates to Spanish preserving search and hash on click', () => {
@@ -151,10 +149,14 @@ describe('LanguageSwitch (toggler)', () => {
     expect(button).toHaveAttribute('href', '/es/about?utm=x#y');
   });
 
-  test('uses next-intl locale and message labels by default', () => {
-    renderWithIntl(<LanguageSwitch />, { locale: 'es' });
-    const button = screen.getByRole('button', { name: 'English' });
-    expect(button).toHaveAttribute('href', '/en/about?utm=x#y');
+  test.each([
+    ['en', 'EN: Switch to Spanish', '/es/about?utm=x#y'],
+    ['es', 'ES: Cambiar a inglés', '/en/about?utm=x#y'],
+  ] as const)('uses the localized name and visible code on %s', (locale, name, href) => {
+    renderWithIntl(<LanguageSwitch />, { locale });
+    const button = screen.getByRole('button', { name });
+    expect(button).toHaveTextContent(locale.toUpperCase());
+    expect(button).toHaveAttribute('href', href);
   });
 
   test('renders null when a switch label is unavailable', () => {
@@ -174,7 +176,7 @@ describe('LanguageSwitch (toggler)', () => {
       ...enMessages,
       shared: {
         ...enMessages.shared,
-        langSwitch: { en: '', es: '' },
+        langSwitch: { ...enMessages.shared.langSwitch, en: '', es: '' },
       },
     };
     const { container } = renderWithIntl(<LanguageSwitch />, { messages });

@@ -90,7 +90,7 @@ Everything runs from the repository root in PowerShell and in bash: `pnpm instal
 │   └── evidence/                 # RF evidence specs
 ├── messages/                     # en.json / es.json (spec 02)
 ├── pnpm-workspace.yaml           # pnpm settings: engineStrict, allowBuilds
-├── public/                       # Static assets (logo.svg, pedro-suarez.png, CV PDFs, OG image)
+├── public/                       # Static assets (logo.svg, About portrait, CV PDFs, OG image)
 ├── src/
 │   ├── app/                      # App Router entries and white logo favicon (excluded from coverage)
 │   ├── components/               # ui/ and sections/
@@ -163,7 +163,7 @@ Every phase follows the same loop: spec → tests → code → gates (`lint`, `t
 | **3. Shell and Hero** | Global layout components (`Navbar`, `Footer`) and the `Hero` section with the site's signature moment | Memorable at first glance in both themes and both languages; navigation works |
 | **4. About and Work** | Confident, benefit-led sections composed from atoms | About done in spec 07; Work reserved, heading only |
 | **5. Stack and Contact** | Grouped stack and contact block | Links verified, no duplicated markup between groups |
-| **6. Polish** | Per-language metadata, sitemap, robots, OG image, accessibility pass, performance pass, reduced-motion check, Safari and Firefox motion fallback check | Lighthouse 95+ in all categories, AA contrast, full keyboard navigation |
+| **6. Polish** | Per-language metadata, sitemap, robots, OG image, accessibility pass, performance pass, reduced-motion check, real stable Firefox validation and a separate no-scroll-motion fallback check | Lighthouse 95+ in all categories, AA contrast, full keyboard navigation |
 | **7. Launch** | Static deploy and domain | Live site and README links filled in |
 
 `docs/roadmap.md` orders scroll motion (spec 05) before Shell and Hero (06); the rows above are updated when that spec is executed.

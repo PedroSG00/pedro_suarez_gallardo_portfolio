@@ -1,5 +1,6 @@
 import { describe, expect, test, vi } from 'vitest';
 import { fireEvent, screen } from '@testing-library/react';
+import { useState } from 'react';
 import enMessages from '../../../../messages/en.json';
 import esMessages from '../../../../messages/es.json';
 import { STACK_TECHNOLOGIES } from '@/content/stack';
@@ -87,6 +88,31 @@ describe.each(LOCALES)('StackDetail in $locale', (localeData) => {
       'title',
       localeData.eject,
     );
+  });
+
+  test('keeps focus in the detail region after keyboard ejection removes its button', () => {
+    function EjectableDetail() {
+      const [technology, setTechnology] = useState<typeof reactCopy | null>(reactCopy);
+      return (
+        <StackDetail
+          technology={technology}
+          feedback={null}
+          canReceiveTechnology={() => true}
+          onReceive={vi.fn()}
+          onEject={() => setTechnology(null)}
+        />
+      );
+    }
+
+    renderWithIntl(<EjectableDetail />, { locale: localeData.locale });
+    const detail = screen.getByRole('region', { name: localeData.detailLabel });
+    const eject = screen.getByRole('button', { name: localeData.eject });
+    eject.focus();
+    expect(eject).toHaveFocus();
+    fireEvent.click(eject, { detail: 0 });
+    expect(eject).not.toBeInTheDocument();
+    expect(detail).toHaveTextContent(localeData.empty);
+    expect(detail).toHaveFocus();
   });
 
   test('announces which technology replaced the previous slot occupant', () => {

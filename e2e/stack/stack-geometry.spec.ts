@@ -34,7 +34,7 @@ test.describe('Stack card geometry', () => {
   test('keeps all four edges reachable on a narrow canvas at 200% text', async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 2400 });
     await page.addInitScript(() => document.documentElement.style.setProperty('font-size', '200%'));
-    const { canvas, coordinates, copy, detail, drag, stack } = await open(page, 'es');
+    const { canvas, coordinates, copy, detail, stack } = await open(page, 'es');
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
     await canvas.scrollIntoViewIfNeeded();
     const dock = stack.locator('[data-stack-detail-dock]');
@@ -50,16 +50,22 @@ test.describe('Stack card geometry', () => {
       { point: { x: 0.56, y: 1.025 }, edge: 'bottom', limit: 1 },
     ] as const;
     for (const { point, edge, limit } of edges) {
-      const start = (await geometry(canvas)).react;
+      const initial = await geometry(canvas);
+      const start = initial.react;
       const from = (await coordinates())(start);
       expect(await canvas.evaluate(
         (element, { x, y }) => document.elementFromPoint(x, y) === element,
         from,
       ), `React is reachable before dragging to the ${edge} edge`).toBe(true);
-      await drag(start, point);
+      const destination = (await coordinates())(point);
+      await page.mouse.move(from.x, from.y);
+      await page.mouse.down();
+      await page.mouse.move(destination.x, destination.y, { steps: 7 });
       const cards = await geometry(canvas);
       expectInCanvas(cards);
       expect(Math.abs(cards.react[edge] - limit), `React reaches the ${edge} edge`).toBeLessThan(0.06);
+      await page.mouse.up();
+      await expect.poll(() => geometry(canvas)).toEqual(initial);
     }
 
     const target = (await coordinates())((await geometry(canvas)).react);
@@ -69,21 +75,24 @@ test.describe('Stack card geometry', () => {
 
   test('separates a collision immediately, keeps the slot clear, and returns a card to an unoccupied space', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 1050 });
-    const { canvas, copy, detail, drag } = await open(page, 'en');
+    const { canvas, coordinates, copy, detail, drag } = await open(page, 'en');
     const initial = await geometry(canvas);
     expect(Object.keys(initial)).toHaveLength(25);
-    await drag(initial.react, initial.typescript);
+    const at = await coordinates();
+    await page.mouse.move(at(initial.react).x, at(initial.react).y);
+    await page.mouse.down();
+    await page.mouse.move(at(initial.typescript).x, at(initial.typescript).y, { steps: 7 });
     const blocked = await geometry(canvas);
     expect(Math.hypot(blocked.typescript.x - initial.typescript.x, blocked.typescript.y - initial.typescript.y)).toBeGreaterThan(0.02);
     expect(Math.hypot(blocked.react.x - blocked.typescript.x, blocked.react.y - blocked.typescript.y)).toBeGreaterThan(0.04);
     expectInCanvas(blocked);
 
-    await drag(blocked.react, SLOT);
+    await page.mouse.move(at(SLOT).x, at(SLOT).y, { steps: 7 });
+    await page.mouse.up();
     await expect(detail).toContainText(copy.stack.technologies.react.description);
     const occupied = await geometry(canvas);
     expect(occupied.react).toBeUndefined();
-    // Fill the old position to exercise the search for a genuinely free return.
-    await drag(occupied.typescript, blocked.react);
+    await drag(occupied.typescript, initial.react);
     await detail.getByRole('button', { name: copy.stack.detail.eject, exact: true }).click();
     const returned = await geometry(canvas);
     expectInCanvas(returned);
@@ -96,21 +105,29 @@ test.describe('Stack card geometry', () => {
 
   test('keeps cards and a resized edge drop inside perspective', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 1050 });
-    const { canvas, copy, drag, stack } = await open(page, 'en');
+    const { canvas, copy, drag, coordinates, stack } = await open(page, 'en');
     await stack.getByRole('switch', { name: copy.stack.cad.view }).click();
+    const initial = await geometry(canvas);
     await drag((await geometry(canvas)).react, { x: 1.025, y: 0.23 });
     const beforeResize = await geometry(canvas);
     expectInCanvas(beforeResize);
-    expect(beforeResize.react.x).toBeGreaterThan(0.7);
+    expect(beforeResize).toEqual(initial);
     await page.setViewportSize({ width: 390, height: 1050 });
     await expect.poll(() => geometry(canvas)).not.toEqual(beforeResize);
     const mobile = await geometry(canvas);
     expectInCanvas(mobile);
 
-    await drag(mobile.react, { x: 0.5, y: 1.025 });
+    const at = await coordinates();
+    const start = at(mobile.react);
+    const bottom = at({ x: 0.5, y: 1.025 });
+    await page.mouse.move(start.x, start.y);
+    await page.mouse.down();
+    await page.mouse.move(bottom.x, bottom.y, { steps: 7 });
     const lowerEdge = await geometry(canvas);
     expectInCanvas(lowerEdge);
     expect(Math.abs(lowerEdge.react.bottom - 1)).toBeLessThan(0.08);
+    await page.mouse.up();
+    await expect.poll(() => geometry(canvas)).toEqual(mobile);
   });
 
   test('keeps collision displacement continuous and rolls back a cancelled gesture', async ({ page }) => {
@@ -158,6 +175,7 @@ test.describe('Stack card geometry', () => {
     await page.mouse.move(to.x, to.y, { steps: 8 });
     await page.mouse.up();
     const atRelease = await geometry(canvas);
+    expect(atRelease).toEqual(initial);
     await page.waitForTimeout(220);
 
     expect(await geometry(canvas)).toEqual(atRelease);
@@ -209,7 +227,7 @@ test.describe('Stack ambient motion', () => {
     await expect.poll(frameCount).toBeGreaterThan(paused);
   });
 
-  test('lets a pushed neighbor glide briefly after release', async ({ page }) => {
+  test('lets a pushed neighbor glide briefly during a held drag', async ({ page }) => {
     const { canvas, coordinates } = await open(page, 'en');
     await canvas.evaluate((element) => element.scrollIntoView({ block: 'center', behavior: 'instant' }));
     const initial = await geometry(canvas);
@@ -220,14 +238,14 @@ test.describe('Stack ambient motion', () => {
     await page.mouse.move(from.x, from.y);
     await expect(canvas).toHaveAttribute('data-stack-hovered-technology', 'react');
     await page.mouse.down();
-    // Capture the release and subsequent frames in the browser, before
+    // Capture the final move and subsequent frames in the browser, before
     // another automation round trip can consume the short glide.
     const sample = await canvas.evaluateHandle((element: HTMLCanvasElement) => ({
       result: new Promise<{ pushed: number; glide: number }>((resolve) => {
         const neighbor = () => (JSON.parse(element.dataset.stackCardBounds!) as Geometry).typescript;
         const beforePush = neighbor();
         const distance = (a: Point, b: Point) => Math.hypot(a.x - b.x, a.y - b.y);
-        document.addEventListener('pointerup', () => {
+        document.addEventListener('pointermove', () => {
           const released = neighbor();
           let glide = 0;
           const observer = new MutationObserver(() => {
@@ -243,8 +261,8 @@ test.describe('Stack ambient motion', () => {
     }));
     // The scene already subdivides fast gestures for collision detection.
     await page.mouse.move(to.x, to.y);
-    await page.mouse.up();
     const { pushed, glide } = await sample.evaluate(({ result }) => result);
+    await page.mouse.up();
     await sample.dispose();
     expect(pushed).toBeGreaterThan(0.01);
     expect(glide).toBeGreaterThan(0.00035);

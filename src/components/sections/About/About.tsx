@@ -46,12 +46,12 @@ export default function About() {
                   aria-label={t('portraitAlt')}
                   className="h-auto w-full max-w-sm aspect-auto border-(length:--line-width) border-line lg:max-w-md"
                   data-about-portrait
-                  height={1278}
+                  height={1065}
                   onError={() => setPortraitFailed(true)}
                   role="img"
                   src={SITE.portraitSrc}
                   unoptimized
-                  width={1230}
+                  width={1025}
                 />
               </Reveal>
             </div>

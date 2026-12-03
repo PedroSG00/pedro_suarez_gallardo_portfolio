@@ -3,7 +3,7 @@ const DRAG_THRESHOLD = 6;
 type DragActions<T> = {
   pick: (event: PointerEvent) => T | null;
   move: (target: T, event: PointerEvent) => void;
-  drop: (target: T, event: PointerEvent) => void;
+  drop: (target: T, event: PointerEvent) => boolean;
   select: (target: T) => void;
   reset: (target: T) => void;
 };
@@ -57,8 +57,11 @@ export function bindStackDrag<T>(canvas: HTMLCanvasElement, actions: DragActions
     track(event);
     const gesture = clear();
     if (!gesture) return;
-    if (gesture.dragging) actions.drop(gesture.target, event);
-    else actions.select(gesture.target);
+    if (gesture.dragging) {
+      if (!actions.drop(gesture.target, event)) actions.reset(gesture.target);
+    } else {
+      actions.select(gesture.target);
+    }
   }, options);
   for (const type of ['pointercancel', 'lostpointercapture'] as const) {
     canvas.addEventListener(type, (event) => {

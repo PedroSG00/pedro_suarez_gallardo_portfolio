@@ -20,8 +20,9 @@
       "toggle": "Cambiar tema"
     },
     "langSwitch": {
-      "en": "English",
-      "es": "Español"
+      "en": "inglés",
+      "es": "Español",
+      "action": "Cambiar a {language}"
     },
     "skipToContent": "Saltar al contenido",
     "newTab": "se abre en una pestaña nueva",

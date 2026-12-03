@@ -2,7 +2,7 @@
 
 **Fuente:** `docs/specs/09-stack/spec.md` y `docs/specs/09-stack/plan.md`.
 **Regla de trabajo:** tests primero; sin dependencias adicionales; sin cambios en capas compartidas sin aprobación explícita.
-**Estado:** spec 09 cerrada. La revisión visual manual, las 25 descripciones y el movimiento ambiental están aprobados. El resize se confirmó también en Firefox estable. Las verificaciones con Safari nativo y tecnología de asistencia real se reservan para la fase transversal 12 del roadmap; no bloquean el cierre de Stack.
+**Estado:** spec 09 cerrada. La revisión visual manual, las 25 descripciones y el movimiento ambiental están aprobados. El resize se confirmó también en Firefox estable. La fase transversal 12 incluye Firefox estable y NVDA/Firefox, pero no Safari ni VoiceOver/Safari.
 
 ## Aprobaciones y decisiones editoriales
 
@@ -445,7 +445,7 @@ A 320 px y con texto al 200 %, Firefox podía dejar el punto inicial de arrastre
 
 La matriz ampliada de contraste, teclado, movimiento reducido, zoom y fallbacks sin JavaScript/WebGL terminó con 49 aprobados y 2 saltos esperados (la comprobación específica de WebKit no corre en otros motores).
 
-La revisión visual manual está aprobada. **Firefox estable 161.0 para Windows**, ejecutado con ventana y verificado mediante WebDriver BiDi, completó en EN/ES el cambio a 3D, la selección, los siete cambios de viewport de 320 px a 4K con WebGL activo y la expulsión. No se perdió la selección ni ninguna carta. WebKit de Playwright no sustituye las comprobaciones nativas, reservadas para la fase transversal 12.
+La revisión visual manual está aprobada. **Firefox estable 161.0 para Windows**, ejecutado con ventana y verificado mediante WebDriver BiDi, completó en EN/ES el cambio a 3D, la selección, los siete cambios de viewport de 320 px a 4K con WebGL activo y la expulsión. No se perdió la selección ni ninguna carta. WebKit de Playwright no acredita Safari; la fase transversal 12 comprueba Firefox estable.
 
 ## T12 — Verificación de la matriz de aceptación
 
@@ -470,9 +470,9 @@ La revisión visual manual está aprobada. **Firefox estable 161.0 para Windows*
 
 **Criterio de hecho:** todos los criterios de RF-1–RF-9 están cubiertos y en verde, los gates pasan y no quedan decisiones ni contenido pendientes.
 
-**Verificación transversal diferida:** las comprobaciones con Safari nativo y lectores reales —incluidos VoiceOver/Safari y NVDA/Firefox— corresponden a la fase 12 del roadmap, después de completar las specs 01–11. Las pruebas automatizadas de teclado, roles y estados, y WebKit de Playwright, no las sustituyen.
+**Verificación transversal diferida:** la fase 12 del roadmap comprueba Firefox estable real y NVDA/Firefox. Las pruebas automatizadas de teclado, roles y estados no sustituyen esa comprobación; Safari y VoiceOver/Safari quedan sin verificar en esa fase.
 
-**Estado:** T12 completada. El usuario aprobó la revisión visual de la escena, las 25 descripciones y el comportamiento del movimiento ambiental. Firefox estable verificó el resize. Safari nativo y lectores reales quedan reservados para la fase transversal 12; no bloquean el cierre de Stack.
+**Estado:** T12 completada. El usuario aprobó la revisión visual de la escena, las 25 descripciones y el comportamiento del movimiento ambiental. Firefox estable verificó el resize. La verificación con NVDA/Firefox corresponde a la fase transversal 12 y no bloquea el cierre de Stack.
 
 ## Refactor de mantenimiento
 

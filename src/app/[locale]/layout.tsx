@@ -35,6 +35,8 @@ export default async function LocaleLayout({
   setRequestLocale(lang);
   const messages = await getMessages();
   const themeBootstrapScript = `(${themeScript(THEME_STORAGE_KEY)})(window,document,localStorage)`;
+  // Keep the content language explicit for screen readers that cache the document language.
+  const contentLanguage = lang === 'es' ? 'es-ES' : 'en-GB';
 
   return (
     <html
@@ -45,7 +47,7 @@ export default async function LocaleLayout({
       <head>
         <ThemeBootstrapScript html={themeBootstrapScript} />
       </head>
-      <body className="min-h-full flex flex-col">
+      <body lang={contentLanguage} className="min-h-full flex flex-col">
         <NextIntlClientProvider locale={lang} messages={messages}>
           <SkipLink />
           <Navbar site={SITE} />

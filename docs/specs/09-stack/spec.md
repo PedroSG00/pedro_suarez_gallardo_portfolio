@@ -87,7 +87,7 @@ El sistema deberá permitir arrastrar una carta habilitada al casillero para sel
 **Criterios de aceptación (EARS):**
 
 - Cuando una carta habilitada se suelte en el casillero, quedará seleccionada y se mostrará su descripción.
-- Cuando una carta se suelte fuera del casillero, conservará la posición de soltado dentro del canvas y no cambiará la selección activa.
+- Cuando una carta se suelte fuera del casillero, dentro o fuera del canvas, el arrastre se cancelará: se restaurará la composición anterior al gesto y se conservará la selección activa. No habrá recolocación libre permanente (spec 12, T6).
 - Cuando una carta se arrastre fuera de los límites del canvas, permanecerá dentro de estos; ninguna carta podrá perderse fuera del área visible.
 - Cuando una carta se acerque a otra, se producirá repulsión: se admite solapamiento parcial, pero ninguna carta ocultará por completo a otra.
 - En perspectiva, el cuerpo completo de cada carta permanecerá por encima del plano del suelo, también al moverla al borde inferior del canvas en un viewport móvil.
@@ -98,8 +98,8 @@ El sistema deberá permitir arrastrar una carta habilitada al casillero para sel
 - Cuando se arrastre una carta, no se rotará la escena.
 - Los trazados de categoría conectarán los bordes de las cartas, respetarán su profundidad y seguirán el movimiento de las cartas sin quedar flotando por detrás.
 - Al pasar un puntero compatible sobre una carta habilitada, su superficie se invertirá y el cursor indicará que puede agarrarse; las cartas inactivas no darán una señal de acción. El foco de los controles HTML tendrá una respuesta equivalente.
-- Durante un arrastre, las cartas vecinas conservarán el desplazamiento recibido, sin volver a su posición anterior en cada evento ni saltar al soltar. Los movimientos rápidos se resolverán por pasos acotados para no atravesar cartas intermedias. La carta agarrada seguirá el puntero mientras los límites y el casillero lo permitan.
-- Cuando una carta empuje a otra, la carta desplazada continuará deslizándose un tramo corto en la misma dirección y frenará suavemente; el impulso y la distancia quedan acotados, sin rebotes ni deriva larga. La carta agarrada seguirá fija bajo el puntero.
+- Durante un arrastre, las cartas vecinas conservarán el desplazamiento recibido sin volver a su posición anterior en cada evento. Los movimientos rápidos se resolverán por pasos acotados para no atravesar cartas intermedias. La carta agarrada seguirá el puntero mientras los límites y el casillero lo permitan. Solo una recepción válida confirma el gesto.
+- Cuando una carta empuje a otra durante el arrastre, la carta desplazada continuará deslizándose un tramo corto en la misma dirección y frenará suavemente; el impulso y la distancia quedan acotados, sin rebotes ni deriva larga. La carta agarrada seguirá fija bajo el puntero. Cancelar descarta el desplazamiento y la inercia producidos por el gesto.
 - Con `prefers-reduced-motion`, el empuje y la separación por colisión serán inmediatos, sin deslizamiento posterior ni movimiento ambiental.
 - La consola separará filtros y acciones en grupos legibles. En escritorio, el detalle ocupará un inspector lateral integrado en el marco; en tamaños estrechos será un panel compacto persistente al recorrer el canvas, sin quedar al final del dibujo ni exigir scroll para consultar una selección.
 - En escritorio, con el canvas visible las acciones se alinearán con la fila de filtros; en la vista de lista los controles de vista quedarán alineados al borde derecho de la barra. En viewports estrechos los grupos se reorganizarán sin desbordamiento ni cambios en el orden de lectura.
@@ -218,10 +218,10 @@ El sistema deberá ofrecer una presentación plana y completa cuando no haya Jav
 
 ## Casos límite
 
-- Si una carta se suelta fuera del casillero, pero dentro del canvas, conservará su posición sin cambiar la descripción activa.
+- Si una carta se suelta fuera del casillero, pero dentro del canvas, se restaurará la composición anterior al gesto sin cambiar la descripción activa.
 - Si se intenta llevar una carta atenuada al casillero, no se seleccionará ni moverá.
 - Si se cambia de filtro mientras hay una descripción activa, la descripción se conserva aunque su carta quede atenuada.
-- Si una carta se suelta más allá de los límites del canvas, no podrá quedar fuera del área visible.
+- Si una carta se suelta más allá de los límites del canvas, también se cancelará el arrastre y se restaurará la composición anterior.
 - Si una carta entra en el casillero, el detalle podrá aparecer con una transición breve, pero todo su contenido seguirá visible y sin recortes durante y después de la entrada.
 - Si varias cartas se acercan o solapan, podrán tocarse parcialmente, pero se repelerán y ninguna ocultará totalmente a otra.
 - Si se recibe una carta con el casillero ocupado, la anterior vuelve al escenario en una posición libre y la nueva queda como única ocupante.
@@ -272,7 +272,7 @@ El sistema deberá ofrecer una presentación plana y completa cuando no haya Jav
 - Los trazados se adhieren a los bordes de las cartas, respetan profundidad y siguen las cartas durante el arrastre y el movimiento ambiental.
 - En 3D funcionan el zoom de 50–150 % y la rotación horizontal completa de 360° más la inclinación vertical acotada, mediante ratón y controles accesibles.
 - Movimiento reducido, ausencia de JavaScript y ausencia de WebGL dejan el contenido completo visible como lista plana o modo 2D.
-- Antes del cierre de Stack se verifican ambos idiomas, ambos temas, teclado, pantallas táctiles y adaptación a viewport. Las comprobaciones nativas con Safari y lectores de pantalla reales —VoiceOver/Safari y NVDA/Firefox— se reservan para la fase transversal 12 del roadmap, posterior a las specs 01–11.
+- Antes del cierre de Stack se verifican ambos idiomas, ambos temas, teclado, pantallas táctiles y adaptación a viewport. La fase transversal 12 incluye Firefox estable y NVDA/Firefox; Safari y VoiceOver/Safari no se verifican en esa pasada.
 - Las descripciones por tecnología están revisadas y aprobadas; no hay campos ni traducciones pendientes.
 - Los tests de aceptación se escriben antes de implementar. El cierre requiere los gates definidos por el proyecto y las pruebas e2e aplicables.
 
@@ -286,5 +286,5 @@ El sistema deberá ofrecer una presentación plana y completa cuando no haya Jav
 - La escena se construye con Three.js; la implementación anterior con CSS se descartó y se retiró del repositorio.
 - Se autorizan las carpetas necesarias para Stack bajo `src/` conforme al plan. No se autorizan cambios en capas transversales ni otras dependencias.
 - Mensaje del usuario: «APRUEBO EL CONTENT-REVIEW». Quedaron aprobados las etiquetas y la instrucción inicial de `docs/specs/09-stack/content-review.md`. El usuario aprobó explícitamente las 25 descripciones ampliadas EN/ES el 2026-11-26 («Sí, aprobadas»); queda registrada esa aprobación posterior a la incorporación del contenido.
-- El usuario aprobó la revisión visual manual el 2026-11-26 («La revision visual manual queda aprobada»). Esta aprobación no sustituye las pruebas con tecnología de asistencia ni con navegadores nativos, que se realizarán en la fase transversal 12 del roadmap.
+- El usuario aprobó la revisión visual manual el 2026-11-26 («La revision visual manual queda aprobada»). Esta aprobación no sustituye las comprobaciones de Firefox estable real y NVDA/Firefox de la fase transversal 12 del roadmap.
 - Al solicitar el cierre de Stack, el usuario confirmó la aprobación pendiente del movimiento ambiental pausado, las colisiones, la pausa fuera de vista y el comportamiento con movimiento reducido.

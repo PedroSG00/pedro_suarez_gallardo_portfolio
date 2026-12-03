@@ -124,8 +124,10 @@ test.describe('home structure', () => {
           name: WORK_TITLE_BY_LOCALE[locale],
           exact: true,
         })).toBeVisible();
-        await expect(work.getByRole('list')).toHaveCount(1);
-        await expect(work.getByRole('listitem')).toHaveCount(5);
+        const workHeadings = page.getByRole('heading', { level: 4 });
+        const workEntries = work.getByRole('list').filter({ has: workHeadings });
+        await expect(workEntries).toHaveCount(1);
+        await expect(workEntries.getByRole('listitem').filter({ has: workHeadings })).toHaveCount(5);
 
         const about = page.getByRole('region', { name: expectedH2[0] });
         await expect(about.getByText(ABOUT_CONTENT_BY_LOCALE[locale])).toBeVisible();

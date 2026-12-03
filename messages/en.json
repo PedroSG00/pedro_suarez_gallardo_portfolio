@@ -21,7 +21,8 @@
     },
     "langSwitch": {
       "en": "English",
-      "es": "Español"
+      "es": "Spanish",
+      "action": "Switch to {language}"
     },
     "skipToContent": "Skip to content",
     "newTab": "opens in a new tab",
