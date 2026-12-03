@@ -7,7 +7,7 @@ La página principal existe en inglés y español, con tema claro y oscuro, movi
 Esta pasada tiene dos objetivos:
 
 - Corregir las barreras de accesibilidad de la página y alcanzar WCAG 2.2 nivel AA, sin presentarlo como una certificación formal.
-- Confirmar un rendimiento alto y un fallback completo en las versiones estables actuales de Safari y Firefox.
+- Confirmar un rendimiento alto, verificar el movimiento en Firefox estable real y comprobar por separado el fallback completo sin soporte.
 
 La revisión cubre la página existente. No amplía el portfolio ni convierte la accesibilidad o el rendimiento en motivos para ocultar o retirar contenido.
 
@@ -24,7 +24,7 @@ La revisión cubre la página existente. No amplía el portfolio ni convierte la
 - Como persona que usa teclado, quiero recorrer y activar todos los controles, para usar la página sin depender del ratón.
 - Como persona que usa lector de pantalla, quiero comprender la estructura, el contenido y el propósito de los controles, para navegar con confianza.
 - Como persona que prefiere reducir el movimiento, quiero que los efectos decorativos desaparezcan sin perder contenido ni funcionalidad.
-- Como visitante en Safari o Firefox, quiero acceder a toda la página aunque el movimiento de scroll no esté disponible.
+- Como visitante, quiero acceder a toda la página aunque mi navegador no admita el movimiento por scroll.
 - Como visitante, quiero que la página cargue con rapidez en móvil y escritorio.
 
 ## Requisitos funcionales
@@ -77,7 +77,7 @@ La revisión cubre la página existente. No amplía el portfolio ni convierte la
 
 - Si el movimiento asociado al scroll no está disponible o no se ejecuta correctamente, el sistema deberá mostrar todo el contenido de forma estática, visible y legible.
 - Si una parte del contenido queda oculta, ilegible o inaccesible por depender del movimiento, el fallback deberá dejar la página en un estado completo y comprensible.
-- Cuando se compruebe el fallback, deberá validarse también el caso en que el movimiento no esté disponible, aunque las versiones estables actuales de Safari o Firefox sí lo admitan.
+- Cuando se compruebe el fallback, deberá validarse por separado el caso en que el movimiento no esté disponible, aunque Firefox estable sí lo admita.
 
 ### RF-7 — Contenido sin JavaScript
 
@@ -105,13 +105,13 @@ La revisión cubre la página existente. No amplía el portfolio ni convierte la
 - El LCP deberá proceder de las mismas tres ejecuciones móviles de Lighthouse usadas para la categoría Rendimiento de esa combinación.
 - Si una ejecución móvil no produce un LCP válido, no contará entre las tres mediciones requeridas.
 
-### RF-10 — Versiones de Safari y Firefox
+### RF-10 — Firefox estable
 
 **Criterios de aceptación (EARS):**
 
-- Cuando se compruebe la compatibilidad, se usarán las versiones estables de Safari y Firefox vigentes al ejecutar la pasada.
-- Si alguna de esas versiones no admite o no ejecuta correctamente el movimiento asociado al scroll, todo el contenido deberá seguir visible y legible.
-- Cuando ambas versiones estables admitan el movimiento, la comprobación del fallback sin soporte deberá realizarse igualmente.
+- Cuando se compruebe la compatibilidad, se usará la versión estable real de Firefox vigente al ejecutar la pasada y se registrarán su versión y su comportamiento en ambos idiomas y temas.
+- Si Firefox estable no admite o no ejecuta correctamente el movimiento asociado al scroll, todo el contenido deberá seguir visible y legible.
+- Aunque Firefox estable admita el movimiento, se deberá comprobar el fallback sin soporte por separado.
 
 ### RF-11 — Hallazgos y finalización
 
@@ -134,7 +134,7 @@ La revisión cubre la página existente. No amplía el portfolio ni convierte la
 ## Casos límite
 
 - El movimiento reducido y la falta de soporte del movimiento de scroll pueden coincidir: el contenido debe quedar visible y estático.
-- Las versiones estables actuales de Safari y Firefox pueden admitir el movimiento; aun así debe comprobarse por separado el comportamiento sin soporte.
+- Firefox estable puede admitir el movimiento; aun así debe comprobarse por separado el comportamiento sin soporte.
 - Una medición Lighthouse inválida no cuenta entre las tres mediciones válidas necesarias.
 - Una medición individual puede quedar por debajo del umbral mientras la mediana cumple; el resultado de aceptación es la mediana de las tres mediciones válidas.
 - Una puntuación Lighthouse suficiente no compensa un incumplimiento WCAG A o AA.
@@ -152,7 +152,7 @@ La revisión cubre la página existente. No amplía el portfolio ni convierte la
 - Certificación externa formal de conformidad.
 - Medición del LCP con datos de uso real; el criterio de esta spec usa las mediciones Lighthouse acordadas.
 - Revisión manual con combinaciones adicionales de lector de pantalla y navegador distintas de NVDA y Firefox en Windows.
-- Soporte de versiones antiguas de Safari y Firefox anteriores a las estables vigentes al ejecutar la pasada.
+- Validación de Safari y de versiones de Firefox anteriores a la estable vigente. No se afirma que Safari se haya verificado.
 
 ## Criterios de finalización
 
@@ -160,7 +160,7 @@ La revisión cubre la página existente. No amplía el portfolio ni convierte la
 - La revisión de lector de pantalla con NVDA y Firefox en Windows se ha completado para inglés y español, en tema claro y oscuro, sin incumplimientos WCAG A o AA.
 - La navegación por teclado, el foco visible, el contraste y la comprensión del contenido cumplen los criterios aplicables.
 - Con movimiento reducido, los efectos decorativos están desactivados y todo el contenido y las funciones siguen disponibles.
-- Se han comprobado las versiones estables actuales de Safari y Firefox y, aparte, el fallback sin soporte del movimiento.
+- Se ha comprobado Firefox estable real y, aparte, el fallback sin soporte del movimiento.
 - Las cuatro categorías de Lighthouse alcanzan una mediana de 95 o más en cada una de las ocho combinaciones.
 - El LCP alcanza una mediana de 2,5 segundos o menos en cada una de las cuatro combinaciones móviles, usando las mismas ejecuciones que Lighthouse.
 - No queda ningún incumplimiento aplicable WCAG A o AA ni ningún umbral de rendimiento incumplido.

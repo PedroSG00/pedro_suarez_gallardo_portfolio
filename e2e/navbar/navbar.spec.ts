@@ -116,7 +116,7 @@ test.describe('Navbar navigation (RF-1, RF-2, RF-3, RF-4, RF-5, RF-6, RF-12, RF-
           page,
         }) => {
           const themeBtn = page.getByRole('button', { name: /toggle theme|cambiar tema/i });
-          const langBtn = page.getByRole('button', { name: /English|Español/ });
+          const langBtn = page.getByRole('button', { name: /Switch to Spanish|Cambiar a inglés/ });
 
           await expect(themeBtn).toBeVisible();
           await expect(langBtn).toBeVisible();
@@ -136,7 +136,7 @@ test.describe('Navbar navigation (RF-1, RF-2, RF-3, RF-4, RF-5, RF-6, RF-12, RF-
           await page.waitForLoadState('networkidle');
           await expect(page).toHaveURL(/#work$/);
 
-          const otherLang = locale === 'en' ? 'Español' : 'English';
+          const otherLang = locale === 'en' ? 'EN: Switch to Spanish' : 'ES: Cambiar a inglés';
           const label = locale === 'en' ? 'Work' : 'Trabajo';
           const nextLabel = locale === 'en' ? 'Trabajo' : 'Work';
           const previousHeadingTop = await page
@@ -283,7 +283,7 @@ test.describe('Scroll behavior on reload and navigation', () => {
     await page.evaluate(() => window.scrollTo({ top: 320, behavior: 'instant' }));
     const beforeSwitch = await page.evaluate(() => window.scrollY);
 
-    await clickCenter(page, page.getByRole('button', { name: 'Español' }));
+    await clickCenter(page, page.getByRole('button', { name: 'EN: Switch to Spanish' }));
     await page.waitForURL('/es');
     await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(beforeSwitch);
   });
@@ -312,7 +312,7 @@ test.describe('Scroll behavior on reload and navigation', () => {
       page,
     }) => {
       const aboutLabel = { en: 'About', es: 'Sobre mí' };
-      const languageLabel = { en: 'English', es: 'Español' };
+      const languageLabel = { en: 'ES: Cambiar a inglés', es: 'EN: Switch to Spanish' };
       const otherLocale = locale === 'en' ? 'es' : 'en';
       await page.emulateMedia({ reducedMotion: 'no-preference' });
       await page.goto(`/${locale}`);
@@ -409,7 +409,7 @@ test.describe('Mobile navigation controls', () => {
     const banner = page.getByRole('banner');
     const logo = banner.getByRole('img', { name: IDENTITY });
     const theme = banner.getByRole('button', { name: /toggle theme|cambiar tema/i });
-    const language = banner.getByRole('button', { name: 'Español' });
+    const language = banner.getByRole('button', { name: 'EN: Switch to Spanish' });
     const menu = banner.getByRole('button', { name: 'Open menu' });
     await expect(logo).toHaveCSS('width', '40px');
 
@@ -708,7 +708,7 @@ test.describe('No JavaScript (RF-12, RF-14)', () => {
     const page = await context.newPage();
     try {
       await page.goto('/en');
-      await page.getByRole('button', { name: 'Español' }).click();
+      await page.getByRole('button', { name: 'EN: Switch to Spanish' }).click();
       await expect(page).toHaveURL('/es');
       await expect(page.locator('html')).toHaveAttribute('lang', 'es');
       await expect(page.locator('body')).toContainText('Desarrollador full-stack');

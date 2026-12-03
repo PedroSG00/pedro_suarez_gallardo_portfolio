@@ -1,5 +1,5 @@
 import { fireEvent, screen, within } from '@testing-library/react';
-import { describe, expect, test, vi } from 'vitest';
+import { afterEach, describe, expect, test, vi } from 'vitest';
 import enMessages from '../../../../messages/en.json';
 import { STACK_TECHNOLOGIES } from '@/content/stack';
 import { renderWithIntl } from '@/test/render-with-intl';
@@ -34,6 +34,45 @@ vi.mock('./StackCanvas', () => ({
 }));
 
 describe('StackFlatList scene integration', () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  test('keeps focus and selected controls stable while the renderer starts', () => {
+    vi.stubGlobal('CSS', { supports: () => true });
+    vi.stubGlobal('WebGL2RenderingContext', class {});
+    renderWithIntl(<StackFlatList />, { locale: 'en' });
+
+    const filter = screen.getByRole('radio', { name: enMessages.stack.filters.all });
+    const view = screen.getByRole('switch', { name: enMessages.stack.cad.view });
+    expect(filter).toBeEnabled();
+    expect(view).toBeEnabled();
+    fireEvent.click(view);
+    view.focus();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Select React from canvas' }));
+
+    expect(view).toHaveFocus();
+    expect(view).toBeChecked();
+    expect(filter).toBeChecked();
+    expect(screen.getByRole('region', { name: enMessages.stack.detail.label }))
+      .toHaveTextContent(enMessages.stack.technologies.react.description);
+  });
+
+  test('keeps keyboard access to the list if WebGL fails after a control gets focus', () => {
+    vi.stubGlobal('CSS', { supports: () => true });
+    vi.stubGlobal('WebGL2RenderingContext', class {});
+    renderWithIntl(<StackFlatList />, { locale: 'en' });
+    screen.getByRole('switch', { name: enMessages.stack.cad.view }).focus();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Report unavailable WebGL' }));
+
+    expect(screen.queryByRole('switch')).not.toBeInTheDocument();
+    expect(screen.getAllByRole('listitem')[0]).toContainElement(
+      screen.getByRole('button', { name: `Select ${enMessages.stack.technologies.javascript.name}` }),
+    );
+    expect(screen.getByRole('button', { name: `Select ${enMessages.stack.technologies.javascript.name}` }))
+      .toHaveFocus();
+  });
+
   test('keeps the complete list accessible and shares canvas selection state', () => {
     renderWithIntl(<StackFlatList />, { locale: 'en' });
 

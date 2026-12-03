@@ -48,9 +48,10 @@ describe.each(LOCALES)('Work in $locale', ({ locale, label, title, entries }) =>
     expect(work.getByRole('heading', { level: 2, name: label })).toBeVisible();
     expect(work.getByText('02 /')).toBeVisible();
     expect(work.getByRole('heading', { level: 3, name: title })).toBeVisible();
-    const list = work.getByRole('list');
+    const [list] = work.getAllByRole('list');
     expect(list.tagName).toBe('OL');
-    const rows = within(list).getAllByRole('listitem');
+    const rows = within(list).getAllByRole('listitem')
+      .filter((item) => within(item).queryByRole('heading', { level: 4 }));
     expect(rows).toHaveLength(5);
     expect(rows.map((row) => within(row).getByRole('heading', { level: 4 }).textContent))
       .toEqual(entries.map(([heading]) => heading));
@@ -59,9 +60,10 @@ describe.each(LOCALES)('Work in $locale', ({ locale, label, title, entries }) =>
       const result = within(row);
       expect(result.getByRole('heading', { name: entries[index][0] })).toBeVisible();
       expect(result.getByText(entries[index][1], { exact: true })).toBeVisible();
-      for (const technology of TECHNOLOGIES[index]) {
-        expect(result.getByText(technology, { exact: true })).toBeVisible();
-      }
+      const technologies = within(result.getByRole('list')).getAllByRole('listitem');
+      expect(technologies.map((technology) => technology.textContent))
+        .toEqual(TECHNOLOGIES[index]);
+      technologies.forEach((technology) => expect(technology).toBeVisible());
       expect(result.queryAllByText('WebSockets', { exact: true }))
         .toHaveLength(index === 3 ? 1 : 0);
     });
@@ -70,7 +72,9 @@ describe.each(LOCALES)('Work in $locale', ({ locale, label, title, entries }) =>
   test('keeps row numbers and illustrative icons decorative for assistive technology', () => {
     renderWithIntl(<Work />, { locale });
 
-    const rows = within(screen.getByRole('list')).getAllByRole('listitem');
+    const [list] = screen.getAllByRole('list');
+    const rows = within(list).getAllByRole('listitem')
+      .filter((item) => within(item).queryByRole('heading', { level: 4 }));
     rows.forEach((row, index) => {
       const number = within(row).getByText(String(index + 1).padStart(2, '0'));
       expect(number).toBeVisible();
@@ -87,7 +91,7 @@ describe.each(LOCALES)('Work in $locale', ({ locale, label, title, entries }) =>
   test('keeps results and technology labels informational without focus stops', () => {
     renderWithIntl(<Work />, { locale });
 
-    const list = screen.getByRole('list');
+    const [list] = screen.getAllByRole('list');
     const results = within(list);
     expect(results.queryByRole('link')).not.toBeInTheDocument();
     expect(results.queryByRole('button')).not.toBeInTheDocument();

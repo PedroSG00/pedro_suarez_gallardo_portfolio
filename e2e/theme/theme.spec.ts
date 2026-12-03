@@ -367,7 +367,7 @@ test.describe('theme first paint', () => {
     const theme = page.getByRole('button', { name: /toggle theme/i });
     await theme.click();
     await expect(theme).toHaveAttribute('data-theme-icon', 'moon');
-    await page.getByRole('button', { name: 'Español' }).click();
+    await page.getByRole('button', { name: 'EN: Switch to Spanish' }).click();
     await expect(page).toHaveURL(/\/es$/);
 
     const spanishTheme = page.getByRole('button', { name: /cambiar tema/i });
@@ -377,7 +377,7 @@ test.describe('theme first paint', () => {
 
     await spanishTheme.click();
     await expect(spanishTheme).toHaveAttribute('data-theme-icon', 'sun');
-    await page.getByRole('button', { name: 'English' }).click();
+    await page.getByRole('button', { name: 'ES: Cambiar a inglés' }).click();
     await expect(page).toHaveURL(/\/en$/);
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
     await expect(page.getByRole('button', { name: /toggle theme/i })).toHaveAttribute(

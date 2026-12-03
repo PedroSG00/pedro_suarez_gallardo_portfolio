@@ -74,7 +74,8 @@ for (const item of LOCALES) {
         const work = page.getByRole('region', { name: item.label, exact: true });
         const intro = work.getByRole('heading', { level: 3 });
         const sectionHeading = work.getByRole('heading', { level: 2 });
-        const rows = work.getByRole('listitem');
+        const rows = work.getByRole('listitem').filter({ has: page.getByRole('heading', { level: 4 }) });
+        await expect(rows).toHaveCount(WORK_ENTRIES.length);
         for (const width of [1440, 390]) {
           await page.setViewportSize({ width, height: 1000 });
           const opening = await intro.evaluate((element) => {
@@ -117,7 +118,9 @@ for (const item of LOCALES) {
             await page.goto(`/${item.locale}#work`);
             await page.evaluate(() => document.fonts.ready);
             const work = page.getByRole('region', { name: item.label, exact: true });
-            const result = work.getByRole('listitem').first().getByRole('paragraph');
+            const result = work.getByRole('listitem').filter({
+              has: page.getByRole('heading', { level: 4 }),
+            }).first().getByRole('paragraph');
             const initialSize = await result.evaluate((element) =>
               Number.parseFloat(getComputedStyle(element).fontSize));
             if (scale === 2) {
@@ -137,9 +140,10 @@ for (const item of LOCALES) {
             await expect(work).toHaveAccessibleName(item.label);
             await expect(work.getByRole('heading', { level: 2, name: item.label, exact: true })).toHaveCount(1);
             await expect(work.getByRole('heading', { level: 3, name: item.messages.title })).toHaveCount(1);
-            const list = work.getByRole('list');
+            const entryHeadings = page.getByRole('heading', { level: 4 });
+            const list = work.getByRole('list').filter({ has: entryHeadings });
             expect(await list.evaluate((element) => element.tagName)).toBe('OL');
-            const rows = list.getByRole('listitem');
+            const rows = list.getByRole('listitem').filter({ has: entryHeadings });
             await expect(rows).toHaveCount(5);
             const allLines = [];
             let group = 0;
@@ -152,6 +156,7 @@ for (const item of LOCALES) {
               const copy = item.messages.items[entry.id];
               await expect(row.getByRole('heading', { level: 4 })).toHaveText(copy.title);
               await expect(row.getByRole('paragraph')).toHaveText(copy.result);
+              await expect(row.getByRole('list').getByRole('listitem')).toHaveText(entry.technologies);
               const number = row.getByText(String(index + 1).padStart(2, '0'), { exact: true });
               await expect(number).toHaveAttribute('aria-hidden', 'true');
               const numberLayout = await number.evaluate((element) => ({

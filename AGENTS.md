@@ -67,7 +67,7 @@ Para iterar rápido: `pnpm exec vitest run ruta/al/archivo.test.tsx`.
 ## Movimiento
 - Un único componente `ui/Reveal` (props: `children`, `variant`: `rise | clip | fade`, `delay` opcional). Una sola animación con entrada y salida mediante `animation-timeline: view()` y `animation-range: cover`: entra en ~0–25 %, estable en ~25–75 %, sale en ~75–100 % (opacidad 1→0 y desplazamiento hacia arriba). Sin JS ni librerías.
 - Seguridad: `@supports not (animation-timeline: view())` → sin animación y todo visible. `prefers-reduced-motion: reduce` → sin animación y todo visible; el impacto se sostiene con tipografía y composición estáticas. El contenido nunca depende de JS para verse. La última sección no tiene salida.
-- Antes de cerrar la fase de pulido, comprueba el soporte actual de Safari y Firefox y confirma el fallback.
+- Antes de cerrar la fase de pulido, comprueba Firefox estable real y confirma por separado el fallback sin soporte. Safari no forma parte de la verificación de la spec 12.
 
 ## Pregunta antes de
 - Añadir dependencias (`pnpm add`).

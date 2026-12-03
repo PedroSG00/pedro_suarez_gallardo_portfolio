@@ -21,7 +21,7 @@ test.describe('shell', () => {
     await expect(skipLink).toHaveAttribute('href', '#main');
 
     const languageControls = page.getByRole('button', {
-      name: /English|Español/,
+      name: /Switch to Spanish|Cambiar a inglés/,
     });
     await expect(languageControls).toHaveCount(1);
 
@@ -46,7 +46,7 @@ test.describe('shell', () => {
     await expect(skipLink).toHaveAttribute('href', '#main');
 
     const languageControls = page.getByRole('button', {
-      name: /English|Español/,
+      name: /Switch to Spanish|Cambiar a inglés/,
     });
     await expect(languageControls).toHaveCount(1);
 
@@ -127,7 +127,7 @@ test.describe('shell', () => {
     await expect(skipLink).toHaveAttribute('href', '#main');
 
     const languageControls = page.getByRole('button', {
-      name: /English|Español/,
+      name: /Switch to Spanish|Cambiar a inglés/,
     });
     await expect(languageControls).toHaveCount(1);
 
@@ -150,7 +150,7 @@ test.describe('shell', () => {
     await expect(skipLink).toBeVisible();
 
     const languageControls = page.getByRole('button', {
-      name: /English|Español/,
+      name: /Switch to Spanish|Cambiar a inglés/,
     });
     await expect(languageControls).toHaveCount(1);
 

@@ -715,27 +715,20 @@ export function mountStackScene(
     canvas.dataset.stackCardBounds = JSON.stringify(Object.fromEntries(geometry));
   }
 
-  function settle(held?: Card) {
+  function settle() {
     const bodies = freeCards.map((card) => ({
-      ...footprint(
-        card,
-        card === held && !card.returnAnimation ? card.mesh.position : card.position,
-      ),
+      ...footprint(card, card.position),
       card,
     }));
-    const slot = slotFootprint();
-    const resolved = resolveStackCollisions(
-      bodies, limits, slot, bodies.findIndex(({ card }) => card === held),
-    );
+    const resolved = resolveStackCollisions(bodies, limits, slotFootprint());
     for (const { card, x, y } of resolved) {
-      if (held && (held === card || x !== card.position.x || y !== card.position.y)) card.placed = true;
       card.position.set(x, y, card.position.z);
       rebaseAmbient(card);
     }
     renderPositions(resolved);
     refreshConnections();
     updateConnections();
-    settledGeometry(Boolean(held) || freeCards.some((card) => card.returnAnimation));
+    settledGeometry(freeCards.some((card) => card.returnAnimation));
     render();
   }
 
@@ -853,14 +846,11 @@ export function mountStackScene(
     },
     drop: ({ card }, event) => {
       const inside = aimAtPointer(event);
-      const received = inside && isOverSlot(card.mesh.position);
+      if (!inside || !isOverSlot(card.mesh.position)) return false;
       indicateSlot(false);
       highlight(null);
-      if (received) {
-        current.onReceive(card.technology.id);
-      } else {
-        settle(card);
-      }
+      current.onReceive(card.technology.id);
+      return true;
     },
     select: ({ card }) => current.onSelect(card.technology.id),
     reset: ({ positions }) => {

@@ -215,7 +215,7 @@ Criterios de aceptación:
 - En el MVP no hay mecanismo alternativo basado en JavaScript, para mantener la regla de "solo CSS".
 - La verificación es compartida:
   - La spec 05 verifica el fallback en Chromium, simulando la ausencia de animación por scroll.
-  - La spec 12 verifica el soporte real de Safari y Firefox y decide si se reabre la regla de "solo CSS". Si el comportamiento con fallback cumple la calidad esperada, no se cambia nada. Solo si la revisión demuestra que el fallback degrada de forma inaceptable la experiencia, se reabre la decisión. Antes de añadir cualquier mecanismo con JS, hay que enmendar la constitución (punto 1 y regla de "solo CSS") y esta spec. Mientras tanto, la spec 05 se da por terminada con el fallback actual.
+  - La spec 12 verifica el soporte real en Firefox estable y comprueba por separado el fallback. Si el comportamiento con fallback cumple la calidad esperada, no se cambia nada. Solo si la revisión demuestra que el fallback degrada de forma inaceptable la experiencia, se reabre la decisión de "solo CSS". Antes de añadir cualquier mecanismo con JS, hay que enmendar la constitución (punto 1 y regla de "solo CSS") y esta spec. Mientras tanto, la spec 05 se da por terminada con el fallback actual.
 
 **Rendimiento**
 - El revelado no bloquea el hilo principal ni provoca caídas de tasa de fotogramas perceptibles.
@@ -287,5 +287,5 @@ Sin dudas abiertas.
 - RF-13 (escalonado por posición de scroll): máximo 6 elementos con desfase propio por grupo, los restantes comparten el último desfase; desfase total ≤ 5 puntos del recorrido; cada elemento completa su entrada antes de la fase estable; los valores exactos se definen en tokens y en el plan.
 - Precedencia: RF-10 > RF-11 > RF-03 > RF-05 > RF-04 prevalecen sobre RF-01.
 - Fallo: revelado inactivo (sin soporte, movimiento reducido, impresión o error); estado estático con opacidad 1 y sin desplazamiento.
-- Safari y Firefox: spec 05 verifica fallback en Chromium; spec 12 verifica soporte real y decide si se reabre la regla de "solo CSS".
+- La spec 05 verifica el fallback en Chromium; la spec 12 valida Firefox estable real y la ausencia de soporte por separado.
 - "Decisiones tomadas" reemplaza a "Dudas abiertas"; ninguna queda abierta.

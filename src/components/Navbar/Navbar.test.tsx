@@ -139,7 +139,7 @@ describe('Navbar', () => {
   test('shows the hamburger after the theme and language controls on mobile', () => {
     renderNavbar();
     const theme = screen.getByRole('button', { name: 'Toggle theme' });
-    const language = screen.getByRole('button', { name: 'Español' });
+    const language = screen.getByRole('button', { name: 'EN: Español' });
     const menu = screen.getByRole('button', { name: 'Open menu' });
     expect(theme.compareDocumentPosition(language) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(language.compareDocumentPosition(menu) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();

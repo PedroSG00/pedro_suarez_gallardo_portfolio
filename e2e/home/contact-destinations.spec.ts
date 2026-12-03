@@ -5,7 +5,7 @@ const CVS = {
   en: {
     contact: 'Contact',
     label: 'CV',
-    switchLabel: 'English',
+    switchLabel: 'ES: Cambiar a inglés',
     title: "Let's build something solid.",
     body: 'Tell me what you need. Email or LinkedIn, whichever is easier.',
     path: '/EN_Pedro_Suarez_Gallardo_CV.pdf',
@@ -14,7 +14,7 @@ const CVS = {
   es: {
     contact: 'Contacto',
     label: 'Currículum',
-    switchLabel: 'Español',
+    switchLabel: 'EN: Switch to Spanish',
     title: 'Construyamos algo sólido.',
     body: 'Cuéntame qué necesitas. Por email o LinkedIn, como te resulte más cómodo.',
     path: '/ES_Pedro_Suarez_Gallardo_CV.pdf',

@@ -1,7 +1,7 @@
 'use client';
 
 import Image from 'next/image';
-import { useState, type DragEvent } from 'react';
+import { useRef, useState, type DragEvent } from 'react';
 import { useTranslations } from 'next-intl';
 import { Cube, Eject } from 'iconoir-react';
 import type { StackTechnologyId } from '@/content/stack';
@@ -46,6 +46,7 @@ export default function StackDetail({
 }: Props) {
   const t = useTranslations('stack');
   const [isDropActive, setIsDropActive] = useState(false);
+  const detailRef = useRef<HTMLDivElement>(null);
 
   const handleDragEnter = (event: DragEvent<HTMLElement>) => {
     const id = getDraggedTechnologyId(event);
@@ -82,6 +83,8 @@ export default function StackDetail({
 
   return (
     <div
+      ref={detailRef}
+      tabIndex={-1}
       role="region"
       aria-label={t('detail.label')}
       aria-live="polite"
@@ -120,7 +123,12 @@ export default function StackDetail({
             type="button"
             title={t('detail.eject')}
             data-stack-eject
-            onClick={onEject}
+            onClick={(event) => {
+              if (event.detail === 0 && document.activeElement === event.currentTarget) {
+                detailRef.current?.focus({ preventScroll: true });
+              }
+              onEject();
+            }}
           >
             <Eject aria-hidden="true" focusable="false" width={20} height={20} />
             <span data-stack-eject-label>{t('detail.eject')}</span>

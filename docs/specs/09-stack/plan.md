@@ -135,7 +135,7 @@ resolverColisiones(cartas, limites, iteraciones = N):
 - El slot es una zona reservada: las cartas libres no pueden invadirla. La carta alojada sale del conjunto de colisiones.
 - `limitar` recorta al rectángulo interior descontando el radio; una carta nunca sale del área.
 - El movimiento tiene velocidad/amplitud limitadas, se pausa con reduced-motion, canvas fuera de vista o pestaña inactiva.
-- El arrastre usa pasos espaciales acotados y conserva las posiciones resueltas de las vecinas en cada paso. Cancelar restaura la composición anterior al gesto; soltar fija la nueva composición sin rebote a posiciones antiguas.
+- El arrastre usa pasos espaciales acotados y conserva las posiciones resueltas de las vecinas en cada paso. Solo soltar en el casillero confirma la recepción; soltar en cualquier otro punto equivale a cancelar y restaura la composición anterior al gesto (spec 12, T6).
 - Un empuje directo puede transferir un impulso pequeño a las cartas desplazadas: la continuación se limita por velocidad y distancia, decae exponencialmente y reutiliza el ciclo de escena existente. Con movimiento reducido, las colisiones siguen siendo inmediatas pero no hay inercia posterior.
 - El hover por raycasting invierte solo la carta habilitada bajo el puntero, sin ampliar su geometría ni mover su objetivo. Se limpia al salir, filtrar, seleccionar o comenzar una rotación; no necesita un bucle autónomo.
 
@@ -313,4 +313,4 @@ Las verificaciones de la escena usan los atributos de estado expuestos por el co
 4. `pnpm build`
 5. `pnpm test:e2e`
 
-No se baja cobertura ni se excluye código para cumplir el umbral. La verificación nativa en Safari y Firefox queda para la spec 12.
+No se baja cobertura ni se excluye código para cumplir el umbral. La verificación en Firefox estable real queda para la spec 12.

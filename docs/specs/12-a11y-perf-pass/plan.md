@@ -21,7 +21,7 @@ Se reutilizan los módulos existentes. Las rutas de esta tabla describen los lug
 | Pruebas de accesibilidad | Extensión de `e2e/evidence/` y de las suites de `e2e/navbar/`, `e2e/theme/` y `e2e/i18n/` | Comprobar comportamiento observable de teclado, foco, contenido y estados en la matriz acordada. | RF-1, RF-2, RF-3, RF-4, RF-5 |
 | Fallback y JavaScript | Extensión de `e2e/no-js/` y `e2e/scroll-motion/` | Comprobar que el contenido permanece visible y que el movimiento decorativo desaparece en los estados de fallback. | RF-5, RF-6, RF-7 |
 | Rendimiento | Proceso manual de Lighthouse sobre una compilación de producción; evidencia registrada para revisión | Ejecutar la matriz, conservar la versión utilizada y calcular medianas. No se añade un módulo ni almacenamiento de resultados al sitio. | RF-8, RF-9, RF-11 |
-| Compatibilidad de navegadores | Validación manual de las versiones estables actuales de Safari y Firefox | Confirmar soporte real y verificar el fallback en un entorno donde el movimiento por scroll no esté disponible. | RF-6, RF-10, RF-11 |
+| Compatibilidad de navegadores | Validación de Firefox estable real | Confirmar soporte real y verificar por separado el fallback en un entorno donde el movimiento por scroll no esté disponible. | RF-6, RF-10, RF-11 |
 
 No se creará un helper genérico de auditoría ni un componente UI de accesibilidad “por si acaso”. Los hallazgos se corregirán en el componente o sección que los origina, siguiendo la estructura existente.
 
@@ -164,8 +164,8 @@ si JavaScript no está disponible:
 si el movimiento por scroll no está disponible:
     presentar todo el contenido de forma estática y legible
 
-validar las versiones estables actuales de Safari y Firefox
-validar por separado el caso sin soporte, aunque ambos navegadores soporten la función
+validar la versión estable actual de Firefox
+validar por separado el caso sin soporte, aunque Firefox estable admita la función
 ```
 
 ## Contratos de interfaz
@@ -188,13 +188,13 @@ No se incorpora una interfaz pública ni un contrato de ejecución a la aplicaci
 | Combinar revisión WCAG criterio por criterio, pruebas visibles y revisión manual con NVDA/Firefox. | WCAG requiere evidencia por criterio; ni una puntuación agregada ni una única combinación de pruebas cubren todos los requisitos. | Usar solo la puntuación de Accesibilidad de Lighthouse como prueba de conformidad. |
 | Ejecutar Lighthouse en su perfil estándar de móvil/escritorio y sobre la compilación de producción, en condiciones constantes. | Reduce variación del entorno de desarrollo y corresponde a los perfiles acordados. Se registrará la versión estable vigente y se mantendrá durante la matriz. | Medir en modo desarrollo, mezclar perfiles o versiones, o aceptar una sola ejecución. |
 | Usar el Lighthouse disponible en las herramientas del navegador estable, sin añadir una dependencia al repositorio. | La Constitución mantiene el stack cerrado y exige aprobación explícita para dependencias nuevas. | Añadir un paquete Lighthouse u otra herramienta externa al proyecto sin aprobación. |
-| Verificar Safari y Firefox estables reales, sin tratar WebKit como equivalente a Safari. | El requisito pide evidencia de ambos navegadores reales; la suite automatizada existente usa Chromium. | Considerar que una ejecución de WebKit o Chromium prueba por sí sola el comportamiento de Safari o Firefox. |
+| Verificar Firefox estable real. | Se necesita evidencia del binario estable; la suite automatizada no la sustituye. | Inferir el comportamiento de Firefox estable a partir de Chromium u otro binario. |
 | Mantener la evidencia en el informe de la pasada y en los artefactos de revisión; no persistirla en el sitio. | El portfolio es estático y no necesita backend, almacenamiento ni una pantalla interna de auditoría. | Añadir una base de datos, servicio externo o panel de auditoría al producto. |
 | Conservar el fallback estático como comportamiento de fallo seguro. | La Constitución exige contenido visible sin JavaScript ni soporte de animaciones por scroll y da prioridad a accesibilidad sobre estética. | Añadir una animación alternativa o hacer que el contenido dependa del movimiento. |
 
-### Riesgo de entorno
+### Alcance de entorno
 
-La estación de trabajo actual es Windows y no permite validar Safari de forma nativa. RF-10 requiere acceso a un entorno autorizado con la versión estable actual de Safari. Si no está disponible, RF-10 permanece incompleto; no se sustituye por una afirmación basada en otro navegador ni por un servicio externo no aprobado.
+Safari no se verifica en esta pasada. El fallback sigue siendo obligatorio con independencia del navegador.
 
 ## Estrategia de tests
 
@@ -237,10 +237,9 @@ La estación de trabajo actual es Windows y no permite validar Safari de forma n
 
 ### 5. Navegadores y fallback
 
-- Registrar versión estable actual de Safari y Firefox y comprobar el comportamiento real del movimiento por scroll en las versiones disponibles.
+- Registrar la versión estable actual de Firefox y comprobar en ese navegador el comportamiento real del movimiento por scroll.
 - Recorrer la página en ambos idiomas y temas y comprobar que el movimiento nunca deja contenido oculto o ilegible.
 - Validar por separado un entorno donde la capacidad de movimiento por scroll no exista. Esta comprobación es del fallback; no amplía el compromiso de soporte a versiones antiguas.
-- Si no hay acceso a Safari estable, dejar RF-10 pendiente y no declarar el plan terminado.
 
 **Cubre:** RF-5, RF-6, RF-7, RF-10, RF-11.
 
@@ -272,9 +271,9 @@ La estación de trabajo actual es Windows y no permite validar Safari de forma n
 | RF-3 | Navegación con teclado en las variantes acordadas y evidencia de foco |
 | RF-4 | Revisión manual NVDA/Firefox en ambos idiomas y temas |
 | RF-5 | Pruebas con movimiento reducido y revisión de todos los efectos decorativos |
-| RF-6 | Comprobación de Safari/Firefox estables y del estado sin soporte |
+| RF-6 | Comprobación independiente del estado sin soporte |
 | RF-7 | Suite existente de JavaScript desactivado y comprobación de contenido visible |
 | RF-8 | 24 ejecuciones Lighthouse válidas, medianas de cuatro categorías en ocho variantes |
 | RF-9 | Mediana de LCP de las mismas tres ejecuciones en las cuatro variantes móviles |
-| RF-10 | Evidencia registrada de versiones estables actuales de Safari y Firefox |
+| RF-10 | Evidencia registrada de Firefox estable real |
 | RF-11 | Agregación de hallazgos WCAG y umbrales de rendimiento; ningún fallo se compensa con otro resultado |

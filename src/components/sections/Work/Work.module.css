@@ -81,7 +81,7 @@
   }
 }
 
-[data-work-row] [data-work-technologies] > span {
+[data-work-row] [data-work-technologies] > li > span {
   background-color: var(--work-surface);
   color: var(--work-ink);
   border-color: var(--work-line);

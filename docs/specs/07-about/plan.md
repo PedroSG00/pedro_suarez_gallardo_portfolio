@@ -232,7 +232,7 @@ La spec introduce movimiento ligado al scroll; se requiere e2e. La suite de Abou
 | Revelado general | En About, cada bloque entra, alcanza estado estable y sale al desplazarse; no queda contenido oculto al detener el scroll. | RF-5 |
 | Tema | Verificar contraste AA del texto y de ambos estados de la frase en claro y oscuro en el tramo de lectura, no durante fundidos. | RF-2, RF-5 |
 | Movimiento reducido | Todo contenido visible y estático; frase completa e iluminada y contraste AA desde el primer fotograma. | RF-5, RF-6 |
-| Sin soporte de animación ligada al scroll | Simular el fallback en Chromium y comprobar contenido visible y frase estática completa. Safari/Firefox reales se verifican en la pasada transversal prevista por la spec 12. | RF-5, RF-6 |
+| Sin soporte de animación ligada al scroll | Simular el fallback en Chromium y comprobar contenido visible y frase estática completa. La spec 12 verifica Firefox estable real y el fallback por separado. | RF-5, RF-6 |
 | Sin JavaScript | Contenido completo, estático y visible; sin progresión animada. | RF-1, RF-2, RF-5, RF-6, RF-7 |
 | Fallo del retrato | Interceptar el recurso para provocar fallo; comprobar que no queda imagen rota visible y que todo el texto continúa disponible. | RF-4, RF-6 |
 | Adaptabilidad | Verificar 320 px, 1920 px y texto ampliado al 200 %, sin scroll horizontal ni pérdida de contenido. | RF-1, RF-3, RF-4 |

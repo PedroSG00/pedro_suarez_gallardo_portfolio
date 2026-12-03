@@ -49,10 +49,6 @@ export default function Navbar({
   const closeMenuLabel = labels?.closeMenu ?? t('menu.close');
   const themeToggleLabel =
     labels?.themeToggle ?? t('theme.toggle');
-  const langEnLabel =
-    labels?.langEn ?? t('langSwitch.en');
-  const langEsLabel =
-    labels?.langEs ?? t('langSwitch.es');
   const sections =
     providedSections ??
     buildSectionDestinations({
@@ -308,8 +304,8 @@ export default function Navbar({
           <ThemeControl label={themeToggleLabel} />
           <LanguageSwitch
             locale={currentLocale}
-            ariaLabelEn={langEnLabel}
-            ariaLabelEs={langEsLabel}
+            ariaLabelEn={labels?.langEn}
+            ariaLabelEs={labels?.langEs}
           />
           <details
             ref={detailsRef}

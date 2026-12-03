@@ -465,4 +465,4 @@ Además, se corrigió `src/app/[locale]/layout.tsx`: el script de tema se auto-i
 - `ui/Reveal`, `animation-timeline: view()` y coreografía de scroll (spec 05).
 - Secciones, hero y momentos firma (specs 06–10).
 - Metadatos, `hreflang` y sitemap (spec 11).
-- Medición final de rendimiento (CLS de la fuente), lista de navegadores mínimos y pasada global de accesibilidad (spec 12).
+- Medición final de rendimiento (CLS de la fuente) y pasada global de accesibilidad (spec 12); su comprobación de navegador es Firefox estable vigente, no una certificación de versiones mínimas.

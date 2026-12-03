@@ -130,7 +130,7 @@ async function withoutScrollSupport(page: Page) {
 async function verifyContent(page: Page, item: (typeof LOCALES)[number]) {
   const work = page.getByRole('region', { name: item.label, exact: true });
   await expect(work.getByRole('heading', { name: item.messages.title })).toBeVisible();
-  const rows = work.getByRole('listitem');
+  const rows = work.getByRole('listitem').filter({ has: page.getByRole('heading', { level: 4 }) });
   await expect(rows).toHaveCount(5);
   for (const [index, entry] of WORK_ENTRIES.entries()) {
     const row = rows.nth(index);

@@ -43,9 +43,11 @@ async function openWork(page: Page, locale: string, label: string, theme: string
   await page.goto(`/${locale}`);
   await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
   await page.evaluate(() => document.fonts.ready);
-  const list = page.getByRole('region', { name: label, exact: true }).getByRole('list');
+  const headings = page.getByRole('heading', { level: 4 });
+  const list = page.getByRole('region', { name: label, exact: true })
+    .getByRole('list').filter({ has: headings });
   expect(await list.evaluate((element) => element.tagName)).toBe('OL');
-  const rows = list.getByRole('listitem');
+  const rows = list.getByRole('listitem').filter({ has: headings });
   await expect(rows).toHaveCount(5);
   return rows;
 }
