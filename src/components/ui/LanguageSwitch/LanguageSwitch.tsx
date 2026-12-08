@@ -202,6 +202,10 @@ export default function LanguageSwitch({
 
   // Without JavaScript, the href still points to the localized destination.
   const href = target;
+  const localeCode = currentLocale.toUpperCase();
+  const destinationLabel = currentLocale === 'en'
+    ? ariaLabelEs ?? t('action', { language: esLabel })
+    : ariaLabelEn ?? t('action', { language: enLabel });
 
   return (
     <a
@@ -211,10 +215,10 @@ export default function LanguageSwitch({
       onPointerDown={handlePointerDown}
       onKeyDown={handleKeyDown}
       aria-pressed={currentLocale === 'en'}
-      aria-label={currentLocale === 'en' ? esLabel : enLabel}
+      aria-label={`${localeCode}: ${destinationLabel}`}
       className="inline-flex size-11 items-center justify-center border-(length:--line-width) border-line bg-surface text-ink transition-colors duration-(--duration-state) hover:bg-ink hover:text-surface"
     >
-      <span aria-hidden="true" className="text-meta font-emphasis">{currentLocale.toUpperCase()}</span>
+      <span aria-hidden="true" className="text-meta font-emphasis">{localeCode}</span>
     </a>
   );
 }

@@ -16,7 +16,8 @@ async function openWork(page: Page, locale: string, label: string, theme: Theme)
   await page.goto(`/${locale}`);
   await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
   await page.evaluate(() => document.fonts.ready);
-  return page.getByRole('region', { name: label, exact: true }).getByRole('listitem');
+  return page.getByRole('region', { name: label, exact: true }).getByRole('listitem')
+    .filter({ has: page.getByRole('heading', { level: 4 }) });
 }
 
 function rowText(row: Locator, index: number) {

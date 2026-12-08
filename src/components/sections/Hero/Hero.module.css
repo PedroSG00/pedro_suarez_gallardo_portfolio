@@ -1,32 +1,32 @@
 /* RF-8: full-width name. ID/attribute selectors apply from the first frame
    of server-rendered HTML, without relying on the client-applied CSS module
    hash. Size comes from --text-hero-name, driven by the grid gutter, fill
-   ratio and divisor. The longest line defines block width; cursor space is
-   reserved in padding and does not add to that line. */
+   ratio and divisor. The longest line defines block width at default
+   settings; enlarged or respaced text can wrap within the grid gutter. */
 
 #hero-name {
+  --hero-travel: min(var(--hero-parallax-distance), calc(var(--motion-distance) * 1.5));
   display: block;
-  width: max-content;
-  white-space: nowrap;
-  /* Preserve the one-word-per-line lockup while keeping its longest line
-     inside the grid gutter when rem-based text sizing is enlarged. */
+  overflow-wrap: anywhere;
   font-size: min(
     calc(var(--text-hero-name) * var(--hero-name-scale)),
     calc((100vw - 2 * var(--grid-gutter)) / 5.5)
   );
   letter-spacing: calc(var(--hero-name-letter-spacing) * 1em);
+  line-height: 0.83;
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
   margin: 0;
   position: relative;
-  /* reserved space for the cursor; not part of the longest line */
-  padding-inline-end: calc(var(--cursor-width) * 1em);
+  /* Keep the decorative cursor in bounds, including after a wrapped line. */
+  padding-inline-end: calc((var(--cursor-width) + var(--cursor-gap)) * 1em);
 }
 
 #hero-name > span[data-hero-line] {
-  /* one word per line, left-aligned, content width */
+  /* Keep the three-line lockup whenever each name fits. */
   display: block;
   width: max-content;
+  max-inline-size: 100%;
 }
 
 #hero-name > span[data-hero-line]:last-of-type {
@@ -36,7 +36,7 @@
 #hero-name [data-hero-cursor] {
   position: absolute;
   inset-inline-start: calc(100% + var(--cursor-gap) * 1em);
-  inset-block-start: calc(var(--cursor-offset) * 1em);
+  inset-block-start: calc(var(--cursor-offset) * 0.5em);
   display: block;
   inline-size: calc(var(--cursor-width) * 1em);
   block-size: calc(var(--cursor-height) * 1em);
@@ -52,7 +52,7 @@
 @keyframes hero-line-enter {
   from {
     opacity: 0;
-    transform: translateY(100%);
+    transform: translateY(var(--motion-distance));
   }
   to {
     opacity: 1;
@@ -67,26 +67,26 @@
 
 #hero-name > span[aria-hidden="true"]:nth-child(2) {
   animation: hero-line-enter var(--hero-line-duration) linear both;
-  animation-delay: 100ms;
+  animation-delay: var(--hero-line-stagger);
 }
 
 #hero-name > span[aria-hidden="true"]:nth-child(3) {
   animation: hero-line-enter var(--hero-line-duration) linear both;
-  animation-delay: 200ms;
+  animation-delay: calc(var(--hero-line-stagger) * 2);
 }
 
-/* RF-9: decorative blinking cursor, 1 s cycle, visible for 50%. */
+/* RF-9: four 1 s cycles at 50% visibility, then steady (WCAG 2.2.2). */
 @keyframes hero-cursor-blink {
-  0%, 50% {
+  0%, 100% {
     opacity: 1;
   }
-  50.01%, 100% {
+  50% {
     opacity: 0;
   }
 }
 
 #hero-name [data-hero-cursor] {
-  animation: hero-cursor-blink var(--cursor-duration) steps(2, jump-start) infinite both;
+  animation: hero-cursor-blink var(--cursor-duration) step-end 4 both;
 }
 
 /* RF-10: the hero defines the view timeline for outline and parallax. */
@@ -104,7 +104,7 @@ section[aria-labelledby="hero-name"] {
     transform: translateY(0);
   }
   to {
-    transform: translateY(var(--hero-parallax-distance));
+    transform: translateY(var(--hero-travel));
   }
 }
 
@@ -112,7 +112,7 @@ section[aria-labelledby="hero-name"] {
   from {
     color: var(--color-ink);
   }
-  80% {
+  85% {
     color: var(--color-ink);
   }
   to {
@@ -135,14 +135,35 @@ section[aria-labelledby="hero-name"] {
 /* RF-8 / RF-10: space between the name and role reserves parallax distance
    so the name does not overlap the following content while moving. */
 #hero-name {
-  padding-block-end: var(--hero-parallax-distance);
+  padding-block-end: calc(var(--hero-travel) + var(--spacing) * 3);
+}
+
+/* The first screen's links and copy finish entering before the viewport edge. */
+[data-hero-intro] [data-reveal-root] {
+  animation-range: cover var(--psg-reveal-entry-start, 0%) cover 8%, cover 80% cover 100%;
+}
+
+@media (min-width: 80rem) and (max-height: 50rem) {
+  section[aria-labelledby="hero-name"] {
+    padding-block-start: calc(var(--spacing) * 3);
+  }
+
+  #hero-name {
+    --hero-travel: min(var(--hero-parallax-distance), var(--motion-distance));
+    line-height: 0.79;
+  }
+
+  [data-hero-actions] {
+    display: flex;
+    align-items: flex-start;
+  }
 }
 
 /* Fallback: no animation-timeline support → solid static name,
    no transformation. */
 @supports not (animation-timeline: view()) {
   #hero-name {
-    padding-block-end: 0;
+    padding-block-end: calc(var(--spacing) * 3);
     animation: none !important;
     transform: none !important;
     color: var(--color-ink) !important;
@@ -158,11 +179,11 @@ section[aria-labelledby="hero-name"] {
   }
 }
 
-/* Fallback: reduced motion → no entry, no blink, no outline,
+/* Fallback: reduced motion or no scripting → no entry, no blink, no outline,
    no parallax; static visible cursor. */
-@media (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: reduce), (scripting: none) {
   #hero-name {
-    padding-block-end: 0;
+    padding-block-end: calc(var(--spacing) * 3);
     animation: none !important;
     transform: none !important;
     color: var(--color-ink) !important;

@@ -9,6 +9,8 @@ import type {
   StackSceneUpdate,
 } from '@/lib/stack/stack-scene-types';
 
+const SCENE_PRELOAD_MARGIN = '400px 0px';
+
 type Props = StackSceneUpdate & {
   onSceneStatusChange: (status: StackSceneStatus) => void;
 };
@@ -26,10 +28,14 @@ export default function StackCanvas({ onSceneStatusChange, ...update }: Props) {
     const canvas = canvasRef.current;
     if (!canvas) return;
 
+    const section = canvas.closest('section') ?? canvas;
     let active = true;
+    let started = false;
+    let observer: IntersectionObserver | null = null;
     let pendingContext: WebGL2RenderingContext | null = null;
     const dispose = () => {
       active = false;
+      stopWatching();
       canvas.removeEventListener('webglcontextlost', failToFlatList);
       sceneRef.current?.dispose();
       sceneRef.current = null;
@@ -44,9 +50,9 @@ export default function StackCanvas({ onSceneStatusChange, ...update }: Props) {
     }
     canvas.addEventListener('webglcontextlost', failToFlatList);
 
-    void Promise.resolve()
-      .then(async () => {
-        if (!active) return;
+    const initialize = async () => {
+      if (!active) return;
+      try {
         pendingContext = createStackContext(canvas);
         if (!pendingContext) {
           failToFlatList();
@@ -59,8 +65,35 @@ export default function StackCanvas({ onSceneStatusChange, ...update }: Props) {
         sceneRef.current = scene;
         setPhase('ready');
         onSceneStatusChange(scene.supportsPerspective ? 'ready' : 'flat');
-      })
-      .catch(failToFlatList);
+      } catch {
+        failToFlatList();
+      }
+    };
+
+    function stopWatching() {
+      observer?.disconnect();
+      observer = null;
+      section.removeEventListener('focusin', start);
+    }
+
+    function start() {
+      if (started || !active) return;
+      started = true;
+      stopWatching();
+      void Promise.resolve().then(initialize);
+    }
+
+    if (!globalThis.CSS?.supports?.('animation-timeline: view()')) {
+      void Promise.resolve().then(failToFlatList);
+    } else if (typeof IntersectionObserver === 'undefined') {
+      start();
+    } else {
+      observer = new IntersectionObserver((entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) start();
+      }, { rootMargin: SCENE_PRELOAD_MARGIN });
+      observer.observe(section);
+      section.addEventListener('focusin', start);
+    }
 
     return dispose;
   }, [onSceneStatusChange]);

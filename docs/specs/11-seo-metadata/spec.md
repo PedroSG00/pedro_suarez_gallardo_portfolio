@@ -28,8 +28,8 @@ El dominio canónico es `https://pedrosuarez.dev`. Las únicas páginas indexabl
 
 **Criterios de aceptación (EARS):**
 
-- Cuando se solicite `/en`, el sistema deberá ofrecer el título **“Pedro Suárez Gallardo — Full-stack developer”** y la descripción **“I build real-time, data-heavy web products with React, TypeScript and Node.js. Portfolio and contact.”**
-- Cuando se solicite `/es`, el sistema deberá ofrecer el título **“Pedro Suárez Gallardo — Desarrollador full-stack”** y la descripción **“Construyo productos web en tiempo real y con muchos datos con React, TypeScript y Node.js. Portfolio y contacto.”**
+- Cuando se solicite `/en`, el sistema deberá ofrecer el título **“Pedro Suárez Gallardo — Full-stack web developer”** y la descripción **“Frontend development with React and TypeScript, backend with Node.js. Get in touch about web development roles or freelance projects.”**
+- Cuando se solicite `/es`, el sistema deberá ofrecer el título **“Pedro Suárez Gallardo — Desarrollador web full-stack”** y la descripción **“Desarrollo frontend con React y TypeScript y backend con Node.js. Hablemos de puestos de desarrollo web o proyectos freelance.”**
 - Cuando se solicite una portada localizada, el sistema deberá ofrecer los metadatos correspondientes al idioma de esa ruta.
 - Cuando falte el contenido de un idioma, el sistema no deberá sustituirlo silenciosamente por el contenido del otro idioma.
 
@@ -50,6 +50,7 @@ El dominio canónico es `https://pedrosuarez.dev`. Las únicas páginas indexabl
 - Cuando se solicite `/en` o `/es`, el sistema deberá declarar ambas portadas como alternativas lingüísticas, con las etiquetas `en` y `es` y sus URLs canónicas absolutas.
 - Cuando una portada declare la otra como alternativa, la relación deberá ser recíproca.
 - Cuando se solicite `/en` o `/es`, el sistema deberá declarar `https://pedrosuarez.dev/en` como alternativa `x-default`.
+- Las alternativas lingüísticas se declaran en el HTML de las portadas. La cabecera HTTP `Link` no duplica esas señales.
 - Cuando se solicite la raíz `/`, una ruta inexistente o una ruta con idioma no admitido, esa ruta no deberá declararse como alternativa lingüística de las portadas.
 
 ### RF-4 — Páginas indexables

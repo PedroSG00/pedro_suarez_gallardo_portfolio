@@ -44,16 +44,6 @@ test.describe('Stack zoom', () => {
 
   test('widens zoom in both directions and restores the full composition when zoomed out', async ({ page }) => {
     const { canvas, stack, view: switcher, detail, messages, eject } = await openStackScene(page, 'en');
-    const at = await canvasCoordinates(canvas);
-    const { react } = await readStackCardBounds(canvas);
-    const start = at(react);
-    const destination = at({ x: 1.012, y: 0.24 });
-    await page.mouse.move(start.x, start.y);
-    await page.mouse.down();
-    await page.mouse.move(destination.x, destination.y, { steps: 6 });
-    await page.mouse.up();
-    expect((await readStackCardBounds(canvas)).react.x).toBeGreaterThan(0.8);
-
     await switcher.click();
     await expect(canvas).toHaveAttribute('data-stack-projection', '1');
     const zoom = stack.getByRole('group', { name: '3D zoom' });

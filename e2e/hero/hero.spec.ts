@@ -64,7 +64,7 @@ test.describe('Hero: entrada, cursor, contorno y parallax (RF-7, RF-9, RF-10)', 
     expect(after.transform).toBe(before.transform);
   });
 
-  test('cursor: ciclo 1 s, 50 % encendido, aria-hidden', async ({ page }) => {
+  test('cursor blinks for four cycles, then stays visible', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'no-preference' });
     await loadHero(page, 'en', 'light');
 
@@ -87,17 +87,17 @@ test.describe('Hero: entrada, cursor, contorno y parallax (RF-7, RF-9, RF-10)', 
       // A wall-clock wait cannot guarantee the interval between rendered frames.
       animation.pause();
       await animation.ready;
-      const opacities = [0, 250, 499, 501, 750, 999, 1000, 1499, 1501].map((time) => {
+      const opacities = [0, 250, 499, 501, 750, 999, 1000, 1499, 1501, 3999, 4000, 5500].map((time) => {
         animation.currentTime = time;
         return Number(getComputedStyle(element).opacity);
       });
-      return { duration, loops: iterations === Infinity, running, opacities };
+      return { duration, iterations, running, opacities };
     });
     expect(blink).toEqual({
       duration: 1000,
-      loops: true,
+      iterations: 4,
       running: 'running',
-      opacities: [1, 1, 1, 0, 0, 0, 1, 1, 0],
+      opacities: [1, 1, 1, 0, 0, 0, 1, 1, 0, 0, 1, 1],
     });
   });
 

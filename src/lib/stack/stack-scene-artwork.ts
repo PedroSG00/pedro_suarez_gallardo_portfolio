@@ -98,3 +98,23 @@ export function drawStackCardFace(
   context.textAlign = 'left';
   context.fillText(name, 240, 238, 486);
 }
+
+export function drawStackSlotHint(
+  canvas: HTMLCanvasElement,
+  hint: string,
+  surface: string,
+  ink: string,
+  font: string,
+): void {
+  const context = canvas.getContext('2d');
+  if (!context) return;
+
+  const { width, height } = canvas;
+  context.fillStyle = surface;
+  context.fillRect(0, 0, width, height);
+  context.fillStyle = ink;
+  context.textAlign = 'center';
+  context.textBaseline = 'middle';
+  context.font = `700 84px ${font}`;
+  context.fillText(hint.toUpperCase(), width / 2, height / 2, width - 84);
+}

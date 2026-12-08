@@ -70,11 +70,11 @@ Criterios de aceptación (EARS):
 - Cuando se le pase texto corto, el sistema lo renderice como etiqueta monoespaciada.
 - Cuando el contenido se pase por prop, el sistema lo muestre tal cual; ningún texto va hardcodeado dentro del componente.
 
-### RF-5 — Contenedor de sección y retícula
+### RF-5 — Contenedor de sección
 
 Criterios de aceptación (EARS):
 
-- Cuando se renderice una sección, el sistema muestre una retícula de líneas de 1 px sobre el fondo de la sección.
+- Cuando se renderice una sección, su contenido se alinee a la retícula común sin delineados laterales. El encabezado numerado lleva una sola línea horizontal por debajo ([spec 13](../13-editorial-restyle/spec.md)).
 - Cuando el contenido de la sección se pase por prop, el sistema lo muestre tal cual; ningún texto va hardcodeado dentro del contenedor.
 
 ### RF-6 — Alternador de tema

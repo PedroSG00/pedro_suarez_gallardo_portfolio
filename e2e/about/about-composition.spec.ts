@@ -105,18 +105,14 @@ for (const { locale, name, messages } of LOCALES) {
       await expect.poll(() => portrait.evaluate((image: HTMLImageElement) => image.naturalWidth))
         .toBeGreaterThan(0);
 
-      const tokenBorder = await page.evaluate(() => {
-        const probe = document.createElement('div');
-        probe.style.borderTop = 'var(--line-width) solid var(--color-line)';
-        document.body.append(probe);
-        const style = getComputedStyle(probe);
-        const border = {
-          width: style.borderTopWidth,
-          color: style.borderTopColor,
-        };
-        probe.remove();
-        return border;
+      const cornerAlpha = await portrait.evaluate((image: HTMLImageElement) => {
+        const canvas = document.createElement('canvas');
+        canvas.width = canvas.height = 1;
+        const context = canvas.getContext('2d')!;
+        context.drawImage(image, 0, 0, 1, 1, 0, 0, 1, 1);
+        return context.getImageData(0, 0, 1, 1).data[3];
       });
+      expect(cornerAlpha).toBe(0);
 
       for (const viewport of VIEWPORTS) {
         await page.emulateMedia({ colorScheme: theme, reducedMotion: 'reduce' });
@@ -145,24 +141,11 @@ for (const { locale, name, messages } of LOCALES) {
         expect(lastParagraphBox).not.toBeNull();
         expect(valuesBox).not.toBeNull();
 
-        const portraitStyle = await portrait.evaluate((image: HTMLImageElement) => {
-          const style = getComputedStyle(image);
-          return {
-            borderWidth: style.borderTopWidth,
-            borderColor: style.borderTopColor,
-            position: style.position,
-            zIndex: style.zIndex,
-            naturalWidth: image.naturalWidth,
-            scrollWidth: image.scrollWidth,
-            clientWidth: image.clientWidth,
-          };
-        });
-        expect(portraitStyle.borderWidth).toBe(tokenBorder.width);
-        expect(portraitStyle.borderColor).toBe(tokenBorder.color);
-        expect(portraitStyle.position).toBe('relative');
-        expect(portraitStyle.zIndex).toBe('1');
-        expect(portraitStyle.naturalWidth).toBeGreaterThan(0);
-        expect(portraitStyle.scrollWidth).toBeLessThanOrEqual(portraitStyle.clientWidth);
+        await expect(heading).toHaveCSS('border-bottom-style', 'solid');
+        await expect(portrait).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+        await expect(portrait).toHaveCSS('border-style', 'solid');
+        await expect(portrait).toHaveCSS('border-width', '1px');
+        await expect(portrait).toHaveCSS('box-shadow', 'none');
         expect(portraitBox!.width).toBeGreaterThan(viewport.previousPortraitMax);
         expect(portraitBox!.width).toBeLessThanOrEqual(viewport.portraitMax);
         expect(statementBox!.y - (headingBox!.y + headingBox!.height)).toBeLessThanOrEqual(

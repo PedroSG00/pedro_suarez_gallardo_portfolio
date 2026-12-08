@@ -26,8 +26,8 @@ La experiencia ofrece cuatro vías —email, LinkedIn, GitHub y CV— en inglés
 
 **Criterios de aceptación (EARS):**
 
-- Cuando la persona consulte Contact en inglés, el sistema deberá mostrar el titular **“Let's build something solid.”** y el texto **“Tell me what you need. Email or LinkedIn, whichever is easier.”**
-- Cuando la persona consulte Contact en español, el sistema deberá mostrar el titular **“Construyamos algo sólido.”** y el texto **“Cuéntame qué necesitas. Por email o LinkedIn, como te resulte más cómodo.”**
+- Cuando la persona consulte Contact en inglés, el sistema deberá mostrar el titular **“Let's build something solid.”** y el texto **“Hiring a web developer or planning a freelance project? Tell me what you need by email or on LinkedIn.”**
+- Cuando la persona consulte Contact en español, el sistema deberá mostrar el titular **“Construyamos algo sólido.”** y el texto **“¿Buscas un desarrollador web para tu equipo o para un proyecto freelance? Cuéntame qué necesitas por email o LinkedIn.”**
 - Cuando la persona cambie el idioma del sitio, el sistema deberá mostrar el contenido correspondiente al idioma seleccionado.
 - Cuando se muestre el texto introductorio de Contact, deberá presentar email y LinkedIn como vías principales de contacto; GitHub y el CV serán enlaces complementarios, no canales de contacto descritos por ese texto.
 

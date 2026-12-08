@@ -21,7 +21,7 @@ export default function Logo({ href, src, alt, children, onClick }: Props) {
   }
 
   return (
-    <a href={href} onClick={onClick}>
+    <a href={href} onClick={onClick} className="inline-flex min-h-11 items-center">
       {src ? (
         <Image
           src={src}

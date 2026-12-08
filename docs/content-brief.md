@@ -10,7 +10,7 @@ Voz: frases cortas y afirmativas, el beneficio antes que la tecnología, cero re
 
 - No publicar teléfono ni nombres de empleadores. Integraciones descritas genéricamente como plataformas de mensajería y CRM.
 - LinkedIn: `https://linkedin.com/in/pedro-suarez-gallardo`.
-- No incluir mensajes sobre disponibilidad laboral.
+- Invitar a hablar sobre puestos de desarrollo web y proyectos freelance, sin anunciar disponibilidad inmediata ni atribuirse clientes.
 - No mostrar Madrid ni el nivel de inglés B2.
 - No hay cifras más exactas; conservar las aproximaciones del CV.
 - Foto de perfil: `public/pedro-suarez.png`.
@@ -29,8 +29,8 @@ Voz: frases cortas y afirmativas, el beneficio antes que la tecnología, cero re
 |---|---|---|
 | Nombre | Pedro Suárez Gallardo | Pedro Suárez Gallardo |
 | Rol | Full-stack developer | Desarrollador full-stack |
-| Pitch | I build the web products teams rely on: real-time, data-heavy and made to run in production. | Construyo los productos web en los que los equipos confían: en tiempo real, con muchos datos y hechos para funcionar en producción. |
-| Línea de apoyo | React, TypeScript and Node.js. | React, TypeScript y Node.js. |
+| Pitch | I build real-time web apps that make complex data easier to work with. | Creo aplicaciones web en tiempo real para que trabajar con datos complejos sea más fácil. |
+| Línea de apoyo | Frontend with React and TypeScript. Backend with Node.js. | Frontend con React y TypeScript. Backend con Node.js. |
 | CTA principal | See what I deliver | Ver lo que entrego |
 | CTA secundaria | Let's talk | Hablemos |
 
@@ -53,7 +53,7 @@ Momento firma: el nombre ocupa todo el ancho; las líneas suben escalonadas al c
 >
 > Large data sets, live updates, complex forms, and state people can rely on. That is the work teams trust me with—and the work I enjoy most.
 >
-> I have more than three years of professional experience building and maintaining production web apps with React and TypeScript. I also work on the backend, building REST APIs in several languages and refactoring for speed and clarity.
+> I have more than three years of professional experience building and maintaining web apps in production. My frontend work includes real-time dashboards in React and TypeScript. On the backend, I build REST APIs and connect apps to messaging and CRM systems.
 >
 > I understand the problem before I touch it, care about the details, and deliver software that stays maintainable. I use AI tools such as Copilot every day to move faster, and I always review what they produce.
 >
@@ -65,7 +65,7 @@ Momento firma: el nombre ocupa todo el ancho; las líneas suben escalonadas al c
 >
 > Grandes volúmenes de datos, actualizaciones en tiempo real, formularios complejos y estados en los que se puede confiar. Ese es el trabajo que los equipos me confían y que más disfruto.
 >
-> Tengo más de tres años de experiencia profesional creando y manteniendo aplicaciones web en producción con React y TypeScript. También trabajo en el backend, creando API REST en varios lenguajes y refactorizando para ganar velocidad y claridad.
+> Llevo más de tres años creando y manteniendo aplicaciones web en producción. En el frontend he construido paneles en tiempo real con React y TypeScript. En el backend desarrollo APIs REST e integro sistemas de mensajería y CRM.
 >
 > Entiendo el problema antes de tocarlo, cuido los detalles y entrego software fácil de mantener. Uso herramientas de IA como Copilot a diario para avanzar más rápido y siempre reviso lo que generan.
 >
@@ -147,8 +147,8 @@ Momento firma: cartas de tecnología flotando en una escena Three.js que alterna
 ## 5. Contact — `04 / CONTACT` · `04 / CONTACTO`
 
 - **Titular EN:** Let's build something solid. / **ES:** Construyamos algo sólido.
-- **Texto EN:** Tell me what you need. Email or LinkedIn, whichever is easier.
-- **Texto ES:** Cuéntame qué necesitas. Por email o LinkedIn, como te resulte más cómodo.
+- **Texto EN:** Hiring a web developer or planning a freelance project? Tell me what you need by email or on LinkedIn.
+- **Texto ES:** ¿Buscas un desarrollador web para tu equipo o para un proyecto freelance? Cuéntame qué necesitas por email o LinkedIn.
 
 | Canal | Valor |
 |---|---|
@@ -172,8 +172,8 @@ Momento firma: el titular gigante entra con `clip`; el email es un enlace enorme
 
 | | EN | ES |
 |---|---|---|
-| Título | Pedro Suárez Gallardo — Full-stack developer | Pedro Suárez Gallardo — Desarrollador full-stack |
-| Descripción | I build real-time, data-heavy web products with React, TypeScript and Node.js. Portfolio and contact. | Construyo productos web en tiempo real y con muchos datos con React, TypeScript y Node.js. Portfolio y contacto. |
+| Título | Pedro Suárez Gallardo — Full-stack web developer | Pedro Suárez Gallardo — Desarrollador web full-stack |
+| Descripción | Frontend development with React and TypeScript, backend with Node.js. Get in touch about web development roles or freelance projects. | Desarrollo frontend con React y TypeScript y backend con Node.js. Hablemos de puestos de desarrollo web o proyectos freelance. |
 
 **Imagen OG:** nombre en tipografía masiva, crudo sobre negro, generada desde el propio diseño. La foto `public/pedro-suarez.png` se integrará en About al abrir la spec 07; no se usa en la imagen OG salvo que Pedro lo indique.
 

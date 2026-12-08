@@ -663,7 +663,7 @@ Todo módulo de `src/lib/` entra en cobertura; no hay exclusiones nuevas. `src/a
 2. **Doble `<html>` y `[locale]` dinámica.** `src/app/layout.tsx` y `src/app/[locale]/layout.tsx` renderizan ambos `<html>`, y `pnpm build` sirve `ƒ /[locale]`. Hay que consolidar el layout y prerenderizar por locale antes de dar por bueno «antes del primer pintado». Es el bloqueo principal, y arrastra el estado real de la 02: figura integrada (PR #12) pero `src/i18n/` no está en la rama.
 3. **Fuente en build.** `next/font/google` descarga en build time. Sin red en CI, el build falla. La alternativa sin red es el paquete `geist` o una fuente local, ambas con aprobación.
 4. **Cobertura de glifos.** Que la familia cubra español, inglés y cifras tabulares se comprueba al elegirla y en la revisión visual de la 06; ningún test unitario puede demostrarlo. La base pide `tabular-nums` para no depender del default de la fuente.
-5. **Baseline 2024.** `light-dark()` exige Chrome/Edge 123, Firefox 120 o Safari 17.5. No hay `@supports` duplicado por decisión; la lista mínima de navegadores de la 12 debe confirmar ese suelo.
+5. **Baseline 2024.** `light-dark()` exige Chrome/Edge 123, Firefox 120 o Safari 17.5. No hay `@supports` duplicado por decisión; la comprobación real en la spec 12 se limita a Firefox estable vigente y no certifica este suelo histórico.
 6. **Spec 05.** La distancia y el rango del revelado son suyos; la 03 solo declara `--motion-distance` y `--duration-reveal`.
 7. **Placeholder raíz.** `src/app/page.tsx` usa `bg-zinc-50`, `dark:bg-black` y `font-sans`; al vaciar la paleta y la familia hay que retirarlos en el mismo cambio para que no queden clases muertas.
 

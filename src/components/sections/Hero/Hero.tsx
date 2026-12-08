@@ -1,6 +1,7 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
+import { Mail, NavArrowDown } from 'iconoir-react';
 import Link from '@/components/ui/Link/Link';
 import Reveal from '@/components/ui/Reveal/Reveal';
 import RevealGroup from '@/components/ui/RevealGroup/RevealGroup';
@@ -44,7 +45,7 @@ export default function Hero({
   return (
     <section
       aria-labelledby={name ? 'hero-name' : undefined}
-      className="mx-auto min-h-dvh max-w-[calc(var(--grid-max-width)+2*var(--grid-gutter))] px-(--grid-gutter) pt-8 pb-14 md:pt-12"
+      className="mx-auto max-w-[calc(var(--grid-max-width)+2*var(--grid-gutter))] px-(--grid-gutter) pt-8 pb-14 max-md:flex max-md:min-h-[calc(100svh-var(--nav-height)-var(--spacing)*20)] max-md:flex-col max-md:justify-evenly md:pt-6 md:pb-16"
     >
       {name && (
         <h1 id="hero-name" aria-label={name} className="font-emphasis leading-(--text-display--line-height)">
@@ -58,19 +59,27 @@ export default function Hero({
           ))}
         </h1>
       )}
-      <div className="grid gap-4 border-t-(length:--line-width) border-line pt-5 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:gap-8">
-        <div className="grid content-start gap-2">
+      <div data-hero-intro className="grid gap-5 border-t-(length:--line-width) border-line pt-5 md:grid-cols-[minmax(0,1fr)_minmax(0,1.8fr)] xl:grid-cols-[minmax(0,1fr)_minmax(0,1.7fr)_auto] xl:gap-10">
+        <div className="grid content-start gap-1">
           {role && <Reveal variant="rise"><p className="text-body font-emphasis">{role}</p></Reveal>}
           {meta && <Reveal variant="rise"><p className="text-meta text-ink-muted">{meta}</p></Reveal>}
         </div>
-        <div className="grid content-start gap-3">
-          {pitch && <Reveal variant="rise"><p className="max-w-prose text-body">{pitch}</p></Reveal>}
+        <div className="grid content-start gap-2">
+          {pitch && <Reveal variant="rise"><p className="max-w-prose text-body text-pretty">{pitch}</p></Reveal>}
           {support && <Reveal variant="rise"><p className="text-meta text-ink-muted">{support}</p></Reveal>}
         </div>
-        <div className="flex flex-wrap gap-2 md:col-span-2">
+        <div data-hero-actions className="flex flex-wrap gap-2 max-[23rem]:grid xl:grid xl:content-start">
           <RevealGroup variant="rise">
-            {ctaPrimary && <Link href={primaryHref} tone="primary">{ctaPrimary}</Link>}
-            {ctaSecondary && <Link href={secondaryHref}>{ctaSecondary}</Link>}
+            {ctaPrimary && (
+              <Link href={primaryHref} tone="primary" className="w-full justify-between">
+                {ctaPrimary}<NavArrowDown aria-hidden="true" className="size-4 shrink-0" />
+              </Link>
+            )}
+            {ctaSecondary && (
+              <Link href={secondaryHref} className="w-full justify-between">
+                {ctaSecondary}<Mail aria-hidden="true" className="size-4 shrink-0" />
+              </Link>
+            )}
           </RevealGroup>
         </div>
       </div>

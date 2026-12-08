@@ -299,7 +299,7 @@ CSS @media print:
 | Decisión | Justificación | Alternativa descartada | RF afectados |
 |---|---|---|---|
 | **CSS-only para animación por scroll** (`animation-timeline: view()`) | Constitución: "solo CSS", sin librerías de animación, sin JS para revelado. Contenido siempre visible sin JS. | Usar Intersection Observer o `requestAnimationFrame` con JS para calcular opacidad. | RF-01, RF-02, RF-10 |
-| **Fallback "visible sin animar" en navegadores sin soporte** | Constitución punto 14: contenido siempre visible sin soporte de animaciones por scroll. Spec 12 verifica Safari/Firefox. | Añadir polyfill o JS alternativo para simular scroll timeline. | RF-10 |
+| **Fallback "visible sin animar" en navegadores sin soporte** | Constitución punto 14: contenido siempre visible sin soporte de animaciones por scroll. La spec 12 valida Firefox estable y el fallback por separado. | Añadir polyfill o JS alternativo para simular scroll timeline. | RF-10 |
 | **Fases por bordes de pantalla (no por % de recorrido)** | Evita que bloques altos se atenúen antes de verse completos (corrección B). Coincide con "el estado visual depende solo de la posición del bloque respecto a la pantalla". | Reparto 0–25–75–100 % del recorrido (descartado por problema con bloques altos). | RF-01, RF-02 |
 | **Desfase por posición de scroll, no por tiempo (ms)** | El revelado va ligado a la posición de scroll, no al tiempo. Los ms no se pueden medir en un sistema basado en scroll. | Escalonado con `transition-delay` en milisegundos (descartado: corrección A). | RF-13 |
 | **Máximo 6 elementos con desfase propio por grupo** | Evita escalonados excesivos que dejen contenido a medias más tiempo (principio de fallo seguro). | Número ilimitado de elementos con desfase propio. | RF-13 |

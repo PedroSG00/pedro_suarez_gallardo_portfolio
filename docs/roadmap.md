@@ -36,7 +36,7 @@ Fuera de alcance por ahora: sección de proyectos y ruta `/projects/[slug]` (fut
 | 09 | `09-stack` | Canvas de cartas tecnológicas flotantes con switch 2D/3D de transición natural y casillero central informativo; frontend primero, contenido desde `content/stack.ts` | 05 | ✅ Completada: RF-1–RF-9 y RF-4a, gates verificados e integrada en el PR #23 |
 | 10 | `10-contact-footer-links` | Titular gigante con `clip`, email como enlace enorme, LinkedIn, GitHub y CV por idioma | 05 | ✅ Completada: T1–T8, RF-1–RF-8 y gates verificados |
 | 11 | `11-seo-metadata` | Metadatos por idioma, `hreflang`, sitemap, robots, imagen OG generada desde el diseño | 06–10 | ✅ Completada: T1–T9; portadas estáticas y gates verificados |
-| 12 | `12-a11y-perf-pass` | Contraste, teclado, lectores de pantalla, reduced-motion, LCP, soporte de `animation-timeline` en Safari y Firefox y decisión sobre el fallback | 01–11 | Lighthouse 95+ en todas las categorías; fallback decidido |
+| 12 | `12-a11y-perf-pass` | Contraste, teclado, lectores de pantalla, reduced-motion, LCP, movimiento por scroll en Firefox estable y comprobación independiente del fallback | 01–11 | Lighthouse 95+ en todas las categorías; fallback verificado |
 | 13 | `13-launch` | Despliegue estático, dominio, enlaces del README | 12 | Sitio en producción y README completado |
 
 ## Orden y paralelismo

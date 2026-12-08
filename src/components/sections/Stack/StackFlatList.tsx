@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useState, useSyncExternalStore } from 'react';
+import { useCallback, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { useTranslations } from 'next-intl';
 import {
   FEATURED_STACK_TECHNOLOGY_IDS,
@@ -48,8 +48,9 @@ const FEATURED_IDS: ReadonlySet<string> = new Set(
 );
 
 const subscribeToHydration = () => () => {};
-const clientSnapshot = () => true;
-const serverSnapshot = () => false;
+const clientSnapshot = () => globalThis.CSS?.supports?.('animation-timeline: view()') &&
+  typeof WebGL2RenderingContext !== 'undefined' ? 'enhanceable' : 'interactive';
+const serverSnapshot = () => 'static' as const;
 
 function useLocalizedStack() {
   const t = useTranslations('stack');
@@ -86,11 +87,32 @@ export default function StackFlatList() {
   const t = useTranslations('stack');
   const [stackState, setStackState] = useState(createInitialStackState);
   const [feedback, setFeedback] = useState<StackDetailFeedback | null>(null);
-  const interactive = useSyncExternalStore(subscribeToHydration, clientSnapshot, serverSnapshot);
+  const support = useSyncExternalStore<'static' | 'interactive' | 'enhanceable'>(
+    subscribeToHydration, clientSnapshot, serverSnapshot,
+  );
+  const interactive = support !== 'static';
   const [listOpen, setListOpen] = useState(false);
   const [sceneStatus, setSceneStatus] = useState<'checking' | StackSceneStatus>('checking');
   const sceneActive = sceneStatus === 'ready' || sceneStatus === 'flat';
-  const flatView = !sceneActive || listOpen;
+  const canEnhance = sceneStatus === 'checking' && support === 'enhanceable';
+  const controlsActive = sceneActive || canEnhance;
+  const flatView = !controlsActive || listOpen;
+  const rootRef = useRef<HTMLDivElement>(null);
+  const previousFocus = useRef<Element | null>(null);
+
+  const handleSceneStatusChange = useCallback((status: StackSceneStatus) => {
+    const focused = document.activeElement;
+    previousFocus.current = rootRef.current?.contains(focused) ? focused : null;
+    setSceneStatus(status);
+  }, []);
+
+  useLayoutEffect(() => {
+    const focused = previousFocus.current;
+    previousFocus.current = null;
+    if (focused && !focused.isConnected) {
+      rootRef.current?.querySelector<HTMLButtonElement>('[data-stack-select]:enabled')?.focus();
+    }
+  }, [sceneStatus]);
 
   const { byId, groups, filterOptions, sceneTechnologies } = useLocalizedStack();
   const selectedTechnology = stackState.selectedId ? byId.get(stackState.selectedId) : undefined;
@@ -145,14 +167,15 @@ export default function StackFlatList() {
 
   return (
     <div
+      ref={rootRef}
       data-stack-flat-list
-      data-scene-active={sceneActive}
+      data-scene-active={controlsActive}
       data-scene-status={sceneStatus}
     >
       <StackWorkbench
         interactive={interactive}
-        active={sceneActive}
-        supportsPerspective={sceneStatus === 'ready'}
+        active={controlsActive}
+        supportsPerspective={sceneStatus === 'ready' || canEnhance}
         technologies={sceneTechnologies}
         filter={stackState.filter}
         selectedId={stackState.selectedId}
@@ -161,7 +184,7 @@ export default function StackFlatList() {
         listOpen={listOpen}
         onSelect={handleSceneSelect}
         onReceive={handleReceive}
-        onSceneStatusChange={setSceneStatus}
+        onSceneStatusChange={handleSceneStatusChange}
         onToggleList={() => setListOpen((open) => !open)}
         filters={
           <StackFilters
@@ -176,7 +199,6 @@ export default function StackFlatList() {
         detail={interactive && (
           <StackDetail
             technology={selectedDetail}
-            canDragCard={sceneActive && !listOpen}
             feedback={feedback}
             canReceiveTechnology={isTechnologyEnabled}
             onReceive={handleReceive}

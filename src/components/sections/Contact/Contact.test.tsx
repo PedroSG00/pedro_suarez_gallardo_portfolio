@@ -9,13 +9,13 @@ describe('Contact', () => {
       locale: 'en',
       label: 'Contact',
       title: "Let's build something solid.",
-      body: 'Tell me what you need. Email or LinkedIn, whichever is easier.',
+      body: 'Hiring a web developer or planning a freelance project? Tell me what you need by email or on LinkedIn.',
     },
     {
       locale: 'es',
       label: 'Contacto',
       title: 'Construyamos algo sólido.',
-      body: 'Cuéntame qué necesitas. Por email o LinkedIn, como te resulte más cómodo.',
+      body: '¿Buscas un desarrollador web para tu equipo o para un proyecto freelance? Cuéntame qué necesitas por email o LinkedIn.',
     },
   ] as const)('shows the numbered section and approved copy in $locale', ({ locale, label, title, body }) => {
     renderWithIntl(<Contact />, { locale });

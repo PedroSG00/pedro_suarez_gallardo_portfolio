@@ -28,6 +28,7 @@ export type StackSceneUpdate = {
   pitch: number;
   filter: StackFilter;
   selectedId: StackTechnologyId | null;
+  slotHint?: string;
   onSelect: (id: StackTechnologyId) => void;
   onReceive: (id: StackTechnologyId) => void;
   onZoom: (direction: StackZoomDirection) => void;

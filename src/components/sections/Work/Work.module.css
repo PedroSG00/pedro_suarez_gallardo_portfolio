@@ -1,5 +1,5 @@
 [data-work-content] > h3 {
-  padding-block: calc(var(--spacing) * 4) calc(var(--spacing) * 8);
+  padding-block-end: calc(var(--spacing) * 8);
   font-size: var(--text-title);
   font-weight: var(--font-weight-emphasis);
   line-height: var(--text-title--line-height);
@@ -16,7 +16,7 @@
   background-color: var(--work-surface);
   color: var(--work-ink);
   border-color: var(--work-line);
-  padding: calc(var(--spacing) * 6) calc(var(--spacing) * 4);
+  padding: calc(var(--spacing) * 6) calc(var(--spacing) * 2);
 }
 
 [data-work-row]:last-child {
@@ -26,7 +26,7 @@
 [data-work-composition] {
   display: grid;
   min-width: 0;
-  gap: calc(var(--spacing) * 6);
+  gap: calc(var(--spacing) * 4);
   align-items: start;
 }
 
@@ -36,7 +36,7 @@
   font-weight: var(--font-weight-emphasis);
   line-height: var(--text-title--line-height);
   letter-spacing: var(--text-title--letter-spacing);
-  text-wrap: balance;
+  text-wrap: pretty;
 }
 
 [data-work-row] [data-work-number] {
@@ -47,17 +47,13 @@
   letter-spacing: var(--text-meta--letter-spacing);
 }
 
-[data-work-details] {
-  align-self: end;
-}
-
 [data-work-details] > p {
   text-wrap: pretty;
 }
 
 @media (min-width: 768px) {
   [data-work-row] {
-    padding: calc(var(--spacing) * 8);
+    padding: calc(var(--spacing) * 8) calc(var(--spacing) * 4);
   }
 
   [data-work-composition] {
@@ -81,7 +77,7 @@
   }
 }
 
-[data-work-row] [data-work-technologies] > span {
+[data-work-row] [data-work-technologies] > li > span {
   background-color: var(--work-surface);
   color: var(--work-ink);
   border-color: var(--work-line);

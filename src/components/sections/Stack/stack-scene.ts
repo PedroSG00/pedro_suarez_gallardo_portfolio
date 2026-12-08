@@ -25,6 +25,7 @@ import { observeStackProjection, stackProjectionDuration } from '@/lib/stack/sta
 import { observeStackSceneMotion } from '@/lib/stack/stack-scene-ambient';
 import {
   drawStackCardFace,
+  drawStackSlotHint,
   prepareStackCardMark,
   resolveStackTokenColor,
   STACK_CARD_FACE_HEIGHT,
@@ -242,6 +243,17 @@ export function mountStackScene(
   }
   const slotFill = tint(new THREE.MeshBasicMaterial(), 'surface');
   const slotHighlight = tint(new THREE.MeshBasicMaterial(), 'ink');
+  const hintFace = document.createElement('canvas');
+  hintFace.width = STACK_CARD_FACE_WIDTH;
+  hintFace.height = STACK_CARD_FACE_HEIGHT;
+  const hintTexture = track(new THREE.CanvasTexture(hintFace));
+  hintTexture.colorSpace = THREE.SRGBColorSpace;
+  const slotWithHint = track(new THREE.MeshBasicMaterial({ map: hintTexture }));
+  const paintSlotHint = () => {
+    drawStackSlotHint(hintFace, current.slotHint ?? '', colors.surface, colors.ink, font);
+    hintTexture.needsUpdate = true;
+  };
+  paintSlotHint();
   const backing = new THREE.Mesh(
     track(new THREE.PlaneGeometry(STACK_SLOT_WIDTH, STACK_SLOT_HEIGHT)), slotFill,
   );
@@ -554,6 +566,7 @@ export function mountStackScene(
     if (next.surface === colors.surface && next.ink === colors.ink && next.muted === colors.muted) return;
     Object.assign(colors, next);
     for (const { tone, color } of themedMaterials) color.set(colors[tone]);
+    paintSlotHint();
     cards.forEach(drawCard);
     render();
   };
@@ -643,7 +656,8 @@ export function mountStackScene(
   let slotPreviewActive = false;
   function indicateSlot(active: boolean) {
     slotPreviewActive = active;
-    backing.material = active ? slotHighlight : slotFill;
+    const emptyWithHint = !current.selectedId && current.slotHint;
+    backing.material = active ? slotHighlight : emptyWithHint ? slotWithHint : slotFill;
     canvas.dataset.stackDropActive = String(active);
   }
 
@@ -715,27 +729,20 @@ export function mountStackScene(
     canvas.dataset.stackCardBounds = JSON.stringify(Object.fromEntries(geometry));
   }
 
-  function settle(held?: Card) {
+  function settle() {
     const bodies = freeCards.map((card) => ({
-      ...footprint(
-        card,
-        card === held && !card.returnAnimation ? card.mesh.position : card.position,
-      ),
+      ...footprint(card, card.position),
       card,
     }));
-    const slot = slotFootprint();
-    const resolved = resolveStackCollisions(
-      bodies, limits, slot, bodies.findIndex(({ card }) => card === held),
-    );
+    const resolved = resolveStackCollisions(bodies, limits, slotFootprint());
     for (const { card, x, y } of resolved) {
-      if (held && (held === card || x !== card.position.x || y !== card.position.y)) card.placed = true;
       card.position.set(x, y, card.position.z);
       rebaseAmbient(card);
     }
     renderPositions(resolved);
     refreshConnections();
     updateConnections();
-    settledGeometry(Boolean(held) || freeCards.some((card) => card.returnAnimation));
+    settledGeometry(freeCards.some((card) => card.returnAnimation));
     render();
   }
 
@@ -853,14 +860,11 @@ export function mountStackScene(
     },
     drop: ({ card }, event) => {
       const inside = aimAtPointer(event);
-      const received = inside && isOverSlot(card.mesh.position);
+      if (!inside || !isOverSlot(card.mesh.position)) return false;
       indicateSlot(false);
       highlight(null);
-      if (received) {
-        current.onReceive(card.technology.id);
-      } else {
-        settle(card);
-      }
+      current.onReceive(card.technology.id);
+      return true;
     },
     select: ({ card }) => current.onSelect(card.technology.id),
     reset: ({ positions }) => {
@@ -1101,12 +1105,15 @@ export function mountStackScene(
       const zoomChanged = supportsPerspective && current.zoom !== update.zoom;
       const orientationChanged = current.yaw !== update.yaw || current.pitch !== update.pitch;
       const filterChanged = current.filter !== update.filter;
+      const hintChanged = current.slotHint !== update.slotHint;
       if (selectionChanged || projectionChanged || zoomChanged || filterChanged) {
         drag.cancel();
         cancelBackgroundDrag();
         highlight(null);
       }
       current = update;
+      if (hintChanged) paintSlotHint();
+      if (selectionChanged || hintChanged) indicateSlot(slotPreviewActive);
       if (selectionChanged) freeCards = cardsOutsideSlot();
       if (zoomChanged || orientationChanged) {
         transitionCameraTo(
@@ -1119,7 +1126,7 @@ export function mountStackScene(
       if (returning) returnToStack(returning, update.selectedId);
       if (selectionChanged || filterChanged) updateCards();
       if (selectionChanged) settle();
-      else if (zoomChanged || filterChanged) {
+      else if (zoomChanged || filterChanged || hintChanged) {
         if (zoomChanged && !cameraTransition) settledGeometry();
         render();
       }

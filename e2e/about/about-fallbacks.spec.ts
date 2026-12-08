@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { SITE } from '@/content/site';
 import {
   ABOUT_PROBLEM,
   ABOUT_VALUES,
@@ -84,7 +85,7 @@ test('About is static without scroll-driven animation support', async ({ page })
 
 test('omits a failed local portrait while keeping About available', async ({ page }) => {
   let portraitRequestFailed = false;
-  await page.route('**/pedro-suarez.png', async (route) => {
+  await page.route(`**${SITE.portraitSrc}`, async (route) => {
     portraitRequestFailed = true;
     await route.abort();
   });
@@ -105,6 +106,22 @@ test('omits a failed local portrait while keeping About available', async ({ pag
   expect(paragraph!.x).toBeCloseTo(headline!.x);
 });
 
+test('serves a compact local portrait and displays it in About', async ({ page }) => {
+  const responsePromise = page.waitForResponse(
+    (response) => new URL(response.url()).pathname === SITE.portraitSrc,
+  );
+  const about = await openAbout(page, 'en', { reducedMotion: 'reduce' });
+  const portrait = about.getByRole('img', { name: PORTRAIT_NAME });
+  await portrait.scrollIntoViewIfNeeded();
+  const response = await responsePromise;
+
+  expect(response.ok()).toBe(true);
+  expect((await response.body()).byteLength).toBeLessThan(150_000);
+  await expect(portrait).toBeVisible();
+  await expect.poll(() => portrait.evaluate((image: HTMLImageElement) => image.naturalWidth))
+    .toBeGreaterThan(0);
+});
+
 test.describe('with JavaScript disabled', () => {
   test.use({ javaScriptEnabled: false });
 
@@ -115,9 +132,9 @@ test.describe('with JavaScript disabled', () => {
 
   test('About stays static and omits a failed portrait without a visual error', async ({ page }) => {
     const failedRequest = page.waitForEvent('requestfailed', {
-      predicate: (request) => request.url().endsWith('/pedro-suarez.png'),
+      predicate: (request) => new URL(request.url()).pathname === SITE.portraitSrc,
     });
-    await page.route('**/pedro-suarez.png', (route) => route.abort());
+    await page.route(`**${SITE.portraitSrc}`, (route) => route.abort());
     await page.goto('/en');
     await failedRequest;
 

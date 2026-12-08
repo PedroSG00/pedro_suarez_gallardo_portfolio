@@ -1,29 +1,19 @@
 import { expect, test } from '@playwright/test';
-import { canvasCoordinates, readStackCardBounds, type StackFootprint } from './stack-geometry.helpers';
+import { readStackCardBounds, type StackFootprint } from './stack-geometry.helpers';
 import { openStackScene } from './stack.helpers';
 
 const canvasSelector = '[data-stack-canvas]';
 
-test('reframes the same moved cards continuously in both directions', async ({ page }) => {
+test('reframes the same cards continuously in both directions', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   const { canvas, view, technology, detail, filters, messages: copy } = await openStackScene(page, 'en');
   await expect(view).not.toBeChecked();
-  const at = await canvasCoordinates(canvas);
-  const { react } = await readStackCardBounds(canvas);
-  const start = at(react);
-  const destination = at({ x: 1.012, y: 0.24 });
-  await page.mouse.move(start.x, start.y);
-  await page.mouse.down();
-  await page.mouse.move(destination.x, destination.y, { steps: 6 });
-  await page.mouse.up();
-
   const ts = technology('typescript');
   await ts.press('Enter');
   const filter = filters.getByRole('radio', { name: copy.categories.frontend });
   await filter.check();
   await expect(detail).toContainText(copy.technologies.typescript.description);
   const initial = await readStackCardBounds(canvas);
-  expect(initial.react.x).toBeGreaterThan(0.8);
   await page.emulateMedia({ reducedMotion: 'no-preference' });
 
   // Sample each presentation frame rather than polling for a short-lived

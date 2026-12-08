@@ -1,7 +1,7 @@
 'use client';
 
 import Image from 'next/image';
-import { useState, type DragEvent } from 'react';
+import { useRef, useState, type DragEvent } from 'react';
 import { useTranslations } from 'next-intl';
 import { Cube, Eject } from 'iconoir-react';
 import type { StackTechnologyId } from '@/content/stack';
@@ -22,7 +22,6 @@ export type StackDetailFeedback =
 type Props = {
   technology: StackDetailTechnology | null;
   feedback: StackDetailFeedback | null;
-  canDragCard?: boolean;
   canReceiveTechnology: (id: string) => boolean;
   onReceive: (id: string) => void;
   onEject: () => void;
@@ -39,13 +38,13 @@ function getDraggedTechnologyId(event: DragEvent<HTMLElement>): string | null {
 export default function StackDetail({
   technology,
   feedback,
-  canDragCard = false,
   canReceiveTechnology,
   onReceive,
   onEject,
 }: Props) {
   const t = useTranslations('stack');
   const [isDropActive, setIsDropActive] = useState(false);
+  const detailRef = useRef<HTMLDivElement>(null);
 
   const handleDragEnter = (event: DragEvent<HTMLElement>) => {
     const id = getDraggedTechnologyId(event);
@@ -82,6 +81,8 @@ export default function StackDetail({
 
   return (
     <div
+      ref={detailRef}
+      tabIndex={-1}
       role="region"
       aria-label={t('detail.label')}
       aria-live="polite"
@@ -120,7 +121,12 @@ export default function StackDetail({
             type="button"
             title={t('detail.eject')}
             data-stack-eject
-            onClick={onEject}
+            onClick={(event) => {
+              if (event.detail === 0 && document.activeElement === event.currentTarget) {
+                detailRef.current?.focus({ preventScroll: true });
+              }
+              onEject();
+            }}
           >
             <Eject aria-hidden="true" focusable="false" width={20} height={20} />
             <span data-stack-eject-label>{t('detail.eject')}</span>
@@ -129,7 +135,7 @@ export default function StackDetail({
       ) : (
         <div data-stack-detail-empty-state>
           <Cube aria-hidden="true" focusable="false" width={32} height={32} />
-          <p data-stack-detail-empty>{t(canDragCard ? 'detail.emptyWithDrag' : 'detail.empty')}</p>
+          <p data-stack-detail-empty>{t('detail.empty')}</p>
         </div>
       )}
       {feedbackMessage && <p role="status">{feedbackMessage}</p>}

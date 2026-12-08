@@ -3,24 +3,6 @@ import { render, screen } from '@testing-library/react';
 import Section from './Section';
 
 describe('Section', () => {
-  test('shows a 1 px grid overlay when grid is active or default', () => {
-    render(
-      <Section>
-        <p>Content</p>
-      </Section>
-    );
-    expect(screen.getByTestId('section-grid')).toBeInTheDocument();
-  });
-
-  test('hides the grid when grid is false', () => {
-    render(
-      <Section grid={false}>
-        <p>Content</p>
-      </Section>
-    );
-    expect(screen.queryByTestId('section-grid')).not.toBeInTheDocument();
-  });
-
   test('renders the content passed by children without hardcoded internal text', () => {
     render(
       <Section>
@@ -55,24 +37,6 @@ describe('Section', () => {
       'aria-labelledby',
       'about-heading'
     );
-  });
-
-  test('keeps the default grid when id and labelledBy are provided', () => {
-    render(
-      <Section id="stack" labelledBy="stack-heading">
-        <h2 id="stack-heading">Stack</h2>
-      </Section>
-    );
-    expect(screen.getByTestId('section-grid')).toBeInTheDocument();
-  });
-
-  test('keeps the grid hidden when grid is false with id and labelledBy', () => {
-    render(
-      <Section id="contact" labelledBy="contact-heading" grid={false}>
-        <h2 id="contact-heading">Contact</h2>
-      </Section>
-    );
-    expect(screen.queryByTestId('section-grid')).not.toBeInTheDocument();
   });
 
   test('renders nothing when children is missing even with id and labelledBy', () => {

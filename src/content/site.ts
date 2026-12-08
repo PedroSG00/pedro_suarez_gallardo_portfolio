@@ -19,5 +19,5 @@ export const SITE: SiteData & { readonly canonicalOrigin: string } = {
     en: '/EN_Pedro_Suarez_Gallardo_CV.pdf',
     es: '/ES_Pedro_Suarez_Gallardo_CV.pdf',
   },
-  portraitSrc: '/pedro-suarez.png',
+  portraitSrc: '/pedro-suarez.webp',
 };

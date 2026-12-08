@@ -40,7 +40,7 @@ Esta spec define el contenido y el comportamiento observable de About. No decide
 >
 > Large data sets, live updates, complex forms, and state people can rely on. That is the work teams trust me with—and the work I enjoy most.
 >
-> I have more than three years of professional experience building and maintaining production web apps with React and TypeScript. I also work on the backend, building REST APIs in several languages and refactoring for speed and clarity.
+> I have more than three years of professional experience building and maintaining web apps in production. My frontend work includes real-time dashboards in React and TypeScript. On the backend, I build REST APIs and connect apps to messaging and CRM systems.
 >
 > I understand the problem before I touch it, care about the details, and deliver software that stays maintainable. I use AI tools such as Copilot every day to move faster, and I always review what they produce.
 >
@@ -52,7 +52,7 @@ Esta spec define el contenido y el comportamiento observable de About. No decide
 >
 > Grandes volúmenes de datos, actualizaciones en directo, formularios complejos y estados en los que se puede confiar. Ese es el trabajo que los equipos me confían y el que más disfruto.
 >
-> Tengo más de tres años de experiencia profesional construyendo y manteniendo aplicaciones web en producción con React y TypeScript. También trabajo en el backend: desarrollo APIs REST en varios lenguajes y hago refactors para ganar velocidad y claridad.
+> Llevo más de tres años creando y manteniendo aplicaciones web en producción. En el frontend he construido paneles en tiempo real con React y TypeScript. En el backend desarrollo APIs REST e integro sistemas de mensajería y CRM.
 >
 > Entiendo el problema antes de intervenir, cuido los detalles y entrego software que sigue siendo mantenible. Uso a diario herramientas de IA como Copilot para avanzar más rápido y reviso siempre lo que generan.
 >
@@ -106,9 +106,9 @@ Esta spec define el contenido y el comportamiento observable de About. No decide
 
 - La afirmación firma ocupa el ancho interior de la sección por encima del resto del contenido.
 - En escritorio, el retrato queda a la izquierda y la biografía a la derecha, alineados por arriba. Las cualidades quedan debajo de la biografía. La medida de los párrafos no supera 65 caracteres monoespaciados.
-- El retrato lleva un borde de 1 px con el token de línea existente y ocupa menos espacio que la biografía. La composición evita huecos grandes que no ayuden a leer y conserva una lectura continua de los párrafos y las cualidades.
+- El retrato original conserva su color y su transparencia sobre el mismo fondo de la página en ambos temas. Un marco de 1 px con el token de línea existente delimita la foto. El retrato ocupa menos espacio que la biografía. La composición evita huecos grandes que no ayuden a leer y conserva una lectura continua de los párrafos y las cualidades.
 - En los tamaños de escritorio y móvil verificados, el retrato no se solapa con el texto, no tapa información y no recorta contenido; About no provoca desplazamiento horizontal. No se añade una capa de apilado mientras no exista solapamiento.
-- En una columna, el retrato precede a la biografía y las cualidades. Si falta la foto, la biografía arranca en el borde interior de la retícula, sin reservar una columna para la imagen.
+- En una columna, el retrato se centra y precede a la biografía y las cualidades. Si falta la foto, la biografía arranca en el borde interior de la retícula, sin reservar una columna para la imagen.
 
 ### RF-5 — Revelado del contenido
 

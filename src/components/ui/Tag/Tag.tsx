@@ -15,10 +15,9 @@ export default function Tag({ children }: Props) {
         inline-flex items-center gap-1
         font-mono text-[var(--text-meta)] leading-[var(--text-meta--line-height)]
         tracking-[var(--text-meta--letter-spacing)] font-[var(--text-meta--font-weight)]
-        border [var(--line-width)] solid [var(--color-line)]
+        border-(length:--line-width) border-line
         px-2 py-1
         bg-[var(--color-surface)] text-[var(--color-ink)]
-        rounded-sm
       `}
     >
       {children}

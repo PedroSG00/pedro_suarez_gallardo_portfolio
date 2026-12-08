@@ -1,7 +1,7 @@
 {
   "seo": {
-    "title": "Pedro Suárez Gallardo — Desarrollador full-stack",
-    "description": "Construyo productos web en tiempo real y con muchos datos con React, TypeScript y Node.js. Portfolio y contacto."
+    "title": "Pedro Suárez Gallardo — Desarrollador web full-stack",
+    "description": "Desarrollo frontend con React y TypeScript y backend con Node.js. Hablemos de puestos de desarrollo web o proyectos freelance."
   },
   "shared": {
     "nav": {
@@ -20,8 +20,9 @@
       "toggle": "Cambiar tema"
     },
     "langSwitch": {
-      "en": "English",
-      "es": "Español"
+      "en": "inglés",
+      "es": "Español",
+      "action": "Cambiar a {language}"
     },
     "skipToContent": "Saltar al contenido",
     "newTab": "se abre en una pestaña nueva",
@@ -33,8 +34,8 @@
   "hero": {
     "name": "Pedro Suárez Gallardo",
     "role": "Desarrollador full-stack",
-    "pitch": "Construyo los productos web en los que los equipos confían: en tiempo real, con muchos datos y hechos para funcionar en producción.",
-    "support": "React, TypeScript y Node.js.",
+    "pitch": "Creo aplicaciones web en tiempo real para que trabajar con datos complejos sea más fácil.",
+    "support": "Frontend con React y TypeScript. Backend con Node.js.",
     "meta": "3+ AÑOS / ES · EN",
     "ctaPrimary": "Ver lo que entrego",
     "ctaSecondary": "Hablemos"
@@ -44,7 +45,7 @@
     "statement": "Me encargo de las partes que cuesta hacer bien.",
     "paragraphs": {
       "problem": "Grandes conjuntos de datos, actualizaciones en tiempo real, formularios complejos y estados en los que se puede confiar. Ese es el trabajo que los equipos me confían y que más disfruto.",
-      "experience": "Tengo más de tres años de experiencia profesional creando y manteniendo aplicaciones web en producción con React y TypeScript. También trabajo en el backend, creando API REST en varios lenguajes y refactorizando para ganar velocidad y claridad.",
+      "experience": "Llevo más de tres años creando y manteniendo aplicaciones web en producción. En el frontend he construido paneles en tiempo real con React y TypeScript. En el backend desarrollo APIs REST e integro sistemas de mensajería y CRM.",
       "approach": "Entiendo el problema antes de tocarlo, cuido los detalles y entrego software fácil de mantener. Uso herramientas de IA como Copilot a diario para avanzar más rápido y siempre reviso lo que generan.",
       "background": "Me pasé al desarrollo web a través de un bootcamp intensivo y sigo aprendiendo. El español es mi lengua materna."
     },
@@ -117,7 +118,7 @@
       "list": "Lista de tecnologías",
       "plane": "2D // Ortográfica",
       "space": "3D // Perspectiva",
-      "hint": "Elige o arrastra al casillero",
+      "hint": "Arrastra aquí",
       "modules": "{count} módulos",
       "slot": "Ranura: {name}",
       "empty": "vacía"
@@ -125,7 +126,6 @@
     "detail": {
       "label": "Detalle de tecnología",
       "empty": "Selecciona una carta para ver qué es.",
-      "emptyWithDrag": "Selecciona una carta o arrástrala aquí para ver qué es.",
       "select": "Seleccionar {name}",
       "eject": "Expulsar",
       "feedback": {
@@ -240,7 +240,7 @@
   "contact": {
     "intro": "Contacto",
     "title": "Construyamos algo sólido.",
-    "body": "Cuéntame qué necesitas. Por email o LinkedIn, como te resulte más cómodo.",
+    "body": "¿Buscas un desarrollador web para tu equipo o para un proyecto freelance? Cuéntame qué necesitas por email o LinkedIn.",
     "email": "Correo",
     "linkedin": "LinkedIn",
     "github": "GitHub",

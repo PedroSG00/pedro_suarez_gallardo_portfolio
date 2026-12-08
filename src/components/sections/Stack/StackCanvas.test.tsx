@@ -68,6 +68,7 @@ function renderCanvas(props: Partial<ComponentProps<typeof StackCanvas>> = {}) {
 
 describe('StackCanvas', () => {
   beforeEach(() => {
+    vi.stubGlobal('CSS', { supports: () => true });
     mocks.createContext.mockReset().mockReturnValue(context);
     mocks.mountStackScene.mockReset();
     sceneHandle.update.mockReset();
@@ -80,7 +81,42 @@ describe('StackCanvas', () => {
   });
 
   afterEach(() => {
+    vi.unstubAllGlobals();
     vi.restoreAllMocks();
+  });
+
+  test('allocates WebGL once, when Stack approaches the viewport', async () => {
+    let notify!: IntersectionObserverCallback;
+    const observer = { observe: vi.fn(), disconnect: vi.fn() };
+    vi.stubGlobal('IntersectionObserver', function MockIntersectionObserver(callback: IntersectionObserverCallback) {
+      notify = callback;
+      return observer;
+    });
+    renderCanvas();
+    await waitFor(() => expect(observer.observe).toHaveBeenCalledOnce());
+
+    const changeVisibility = (isIntersecting: boolean) => {
+      act(() => notify([{ isIntersecting } as IntersectionObserverEntry], observer as unknown as IntersectionObserver));
+    };
+    changeVisibility(false);
+    expect(screen.getByTestId('stack-canvas')).toHaveAttribute('data-stack-scene-ready', 'false');
+    expect(mocks.createContext).not.toHaveBeenCalled();
+
+    changeVisibility(true);
+    changeVisibility(true);
+    await waitFor(() => expect(onSceneStatusChange).toHaveBeenCalledWith('ready'));
+    expect(mocks.createContext).toHaveBeenCalledOnce();
+    expect(mocks.mountStackScene).toHaveBeenCalledOnce();
+    expect(observer.disconnect).toHaveBeenCalledOnce();
+  });
+
+  test('uses the flat fallback without scroll timelines even when WebGL is available', async () => {
+    vi.stubGlobal('CSS', { supports: () => false });
+    renderCanvas();
+
+    await waitFor(() => expect(onSceneStatusChange).toHaveBeenLastCalledWith('fallback'));
+    expect(screen.queryByTestId('stack-canvas')).not.toBeInTheDocument();
+    expect(mocks.createContext).not.toHaveBeenCalled();
   });
 
   test('keeps the canvas and its controls absent when WebGL is unavailable', async () => {

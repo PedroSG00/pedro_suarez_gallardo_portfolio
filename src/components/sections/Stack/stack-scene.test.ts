@@ -11,6 +11,8 @@ import { STACK_TECHNOLOGIES } from '@/content/stack';
 import {
   STACK_CARD_HEIGHT,
   STACK_CARD_WIDTH,
+  STACK_SLOT_HEIGHT,
+  STACK_SLOT_WIDTH,
   layoutStackCards,
 } from '@/lib/stack/stack-scene-layout';
 import { mountStackScene } from './stack-scene';
@@ -551,6 +553,36 @@ describe('mountStackScene', () => {
     } else {
       document.documentElement.setAttribute('data-theme', originalTheme);
     }
+  });
+
+  test('paints the localized drag instruction on the empty slot and restores it after ejection', () => {
+    setMotionPreference(true);
+    const canvas = makeCanvas();
+    const slotHint = 'Drop here';
+    const input = {
+      technologies,
+      filter: 'all' as const,
+      mode: '2d' as const,
+      onSelect: vi.fn(),
+      onReceive: vi.fn(),
+      slotHint,
+      ...zoomInput,
+    };
+    const handle = mountScene(canvas, input);
+    const slot = sceneMeshes().find((mesh) =>
+      mesh.geometry.args[0] === STACK_SLOT_WIDTH && mesh.geometry.args[1] === STACK_SLOT_HEIGHT,
+    );
+
+    expect(drawing.fillText).toHaveBeenCalledWith(
+      slotHint.toUpperCase(), expect.any(Number), expect.any(Number), expect.any(Number),
+    );
+    const emptySurface = slot?.material;
+    expect(emptySurface).toEqual(expect.objectContaining({ map: expect.any(three.FakeCanvasTexture) }));
+    handle.update({ ...input, selectedId: 'react' });
+    expect(slot?.material).not.toBe(emptySurface);
+    handle.update({ ...input, selectedId: null });
+    expect(slot?.material).toBe(emptySurface);
+    handle.dispose();
   });
 
   test('builds a lit volumetric stage with a textured branded face for every card', () => {

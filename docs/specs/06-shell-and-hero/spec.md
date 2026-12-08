@@ -121,14 +121,14 @@ Esta spec decide qué se ve y qué se garantiza; la arquitectura y los valores d
 
 - Cuando la home cargue con el hero visible, el sistema haga entrar las tres líneas escalonadas desde abajo, con un total no superior a 600 ms.
 - El sistema complete la entrada en el estado final visible y no la repita al hacer scroll.
-- El sistema muestre un cursor al final de la última línea, con ciclo de 1 s y 50 % encendido, visible en relleno y contorno, decorativo y oculto a lectores de pantalla.
+ - El sistema muestre un cursor al final de la última línea, con ciclo de 1 s y 50 % encendido, visible en relleno y contorno, decorativo y oculto a lectores de pantalla. Por WCAG 2.2.2, el parpadeo automático termina tras cuatro ciclos y el cursor queda visible.
 - Cuando el movimiento esté reducido, el sistema muestre el nombre completo de inmediato y el cursor estático y visible.
 - Si la animación no puede ejecutarse, el sistema muestre el nombre completo sin depender de ella.
 
 ### RF-10 — Contorno y parallax
 
 - Cuando el usuario haga scroll desde arriba, el sistema transforme el nombre de relleno a contorno y complete el contorno al salir el hero de la pantalla.
-- El relleno permanece sólido durante el primer 80 % de la salida y se vuelve transparente solo en el tramo final; la transición no deja fragmentos ni artefactos de rasterizado.
+- El relleno permanece sólido durante al menos el primer 80 % de la salida y se vuelve transparente solo en el tramo final; la transición no deja fragmentos ni artefactos de rasterizado.
 - Mientras el hero esté en pantalla, el sistema desplace el nombre verticalmente como máximo un 20 % de la altura del hero.
 - El sistema mantenga el nombre dentro del hero, sin solaparse con el resto del contenido del hero ni con el contenido siguiente, y revierta el efecto al volver arriba.
 - El sistema mantenga el nombre legible con contraste AA para texto grande (3:1) en ambos temas, medido sobre la silueta del trazo.
@@ -183,7 +183,7 @@ Esta spec decide qué se ve y qué se garantiza; la arquitectura y los valores d
 - **Estático y sin JS:** barra, pie y hero renderizados estáticamente por idioma; contenido visible sin JS; menú, anclas, salto e idioma operativos; control de tema oculto; sin desajustes de hidratación.
 - **Robustez:** si falta un texto o un dato, el resto se renderiza sin error; ancla inexistente sin navegación ni ruptura; enlace externo fallido sin romper la página; estados de menú y barra se reinician al navegar; sin errores de consola al cambiar de locale.
 - **Impresión:** se imprime el contenido sin barra ni pie; el nombre se imprime sólido y sin animaciones.
-- **Compatibilidad:** navegadores actuales de escritorio y móvil; la verificación de Safari y Firefox y el fallback final corresponden a la spec 12.
+- **Compatibilidad:** navegadores actuales de escritorio y móvil; la verificación de Firefox estable real y la comprobación independiente del fallback corresponden a la spec 12.
 
 ## Casos límite
 
@@ -225,7 +225,7 @@ Esta spec decide qué se ve y qué se garantiza; la arquitectura y los valores d
 - Animación de cierre del menú y trampa de foco.
 - Bucles de scroll suave programados en JavaScript; se permite el comportamiento suave nativo de CSS cuando no se reduce el movimiento.
 - Metadatos SEO, `hreflang`, sitemap, robots e imagen OG (spec 11).
-- Auditoría final de accesibilidad, rendimiento y Safari/Firefox (spec 12).
+- Auditoría final de accesibilidad, rendimiento, Firefox estable y fallback sin soporte (spec 12).
 - Cambios de contenido, cifras o PDFs del CV.
 - Animaciones de hover o clic más allá de los estados de los átomos.
 

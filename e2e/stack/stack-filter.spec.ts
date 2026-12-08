@@ -96,7 +96,7 @@ for (const locale of STACK_LOCALES) {
         await expect(chartJs).toBeDisabled();
         await expect(detail).toContainText(messages.technologies.chartJs.description);
         await eject.tap();
-        await expect(detail).toContainText(messages.detail.emptyWithDrag);
+        await expect(detail).toContainText(messages.detail.empty);
         await expect(chartJs).toHaveAttribute('aria-pressed', 'false');
       });
 

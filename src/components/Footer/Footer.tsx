@@ -44,8 +44,8 @@ export default function Footer({ locale, site, labels }: Props) {
 
   return (
     <footer className="border-t-(length:--line-width) border-line print:hidden">
-      <div className="mx-auto flex max-w-[calc(var(--grid-max-width)+2*var(--grid-gutter))] flex-wrap items-center justify-between gap-4 px-(--grid-gutter) py-8">
-        <ul className="flex flex-wrap gap-2">
+      <div className="mx-auto flex max-w-[calc(var(--grid-max-width)+2*var(--grid-gutter))] flex-wrap items-start justify-between gap-x-8 gap-y-3 px-(--grid-gutter) py-5">
+        <ul className="flex min-w-0 flex-wrap gap-x-5 gap-y-1">
           {links.map(({ channel, href, label, target, srLabel }) => {
             const Icon = CHANNEL_ICONS[channel];
             return (
@@ -54,19 +54,20 @@ export default function Footer({ locale, site, labels }: Props) {
                   href={href}
                   target={target}
                   srLabel={srLabel}
-                  icon={<Icon aria-hidden="true" className="size-5 shrink-0" />}
+                  className="wrap-anywhere"
+                  icon={<Icon aria-hidden="true" className="size-4 shrink-0" />}
                 >
                   {label}
                 </Link>
                 {channel === 'email' && (
-                  <span className="mt-2 block text-meta text-ink-muted wrap-anywhere">{site.email}</span>
+                  <span className="block text-meta text-ink-muted wrap-anywhere">{site.email}</span>
                 )}
               </li>
             );
           })}
         </ul>
         {copyright && (
-          <p className="text-meta text-ink-muted">{copyright}</p>
+          <p className="py-2 text-meta text-ink-muted wrap-anywhere">{copyright}</p>
         )}
       </div>
     </footer>
