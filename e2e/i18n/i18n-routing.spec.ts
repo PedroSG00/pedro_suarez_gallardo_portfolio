@@ -209,6 +209,19 @@ test.describe('i18n routing', () => {
     expect(page.url()).not.toBe('http://127.0.0.1:3000/en');
   });
 
+  for (const [locale, homeLabel] of [['en', 'Home'], ['es', 'Inicio']] as const) {
+    test(`offers a direct return to the ${locale} home from the 404`, async ({ page }) => {
+      const response = await page.goto(`/${locale}/unknown`);
+      expect(response?.status()).toBe(404);
+      const home = page.getByRole('main').getByRole('link', { name: homeLabel, exact: true });
+
+      await expect(home).toHaveAttribute('href', `/${locale}`);
+      await home.click();
+      await expect(page).toHaveURL(new RegExp(`/${locale}$`));
+      await expect(page.getByRole('heading', { level: 1, name: 'Pedro Suárez Gallardo' })).toBeVisible();
+    });
+  }
+
   test('changing language from /es#contact preserves fragment', async ({ page }) => {
     await page.goto('/es#contact');
     await page.getByRole('button', { name: 'ES: Cambiar a inglés' }).click();

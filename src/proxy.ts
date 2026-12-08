@@ -8,7 +8,8 @@ import { isIndexable } from '@/lib/seo';
 import { routing } from '@/i18n/routing';
 import enMessages from '../messages/en.json';
 
-const handleI18nRouting = createMiddleware(routing);
+// The home metadata already declares the language alternates and x-default.
+const handleI18nRouting = createMiddleware({ ...routing, alternateLinks: false });
 const LOCALE_COOKIE_MAX_AGE = 31536000;
 
 function isLocale(segment: string): segment is Locale {

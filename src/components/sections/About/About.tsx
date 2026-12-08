@@ -30,7 +30,7 @@ export default function About() {
       <SectionHeading id="about-heading" index="01" label={t('intro')} />
       <div
         data-about-content
-        className="mx-auto grid max-w-[calc(var(--grid-max-width)+2*var(--grid-gutter))] gap-6 px-(--grid-gutter) pb-12 md:gap-8"
+        className="grid gap-6 pb-14 md:gap-8 md:pb-16"
       >
         <Reveal variant="fade">
           <AboutStatement text={t('statement')} />
@@ -39,12 +39,12 @@ export default function About() {
           className={`grid items-start gap-6 md:gap-8 ${portraitFailed ? '' : 'lg:grid-cols-[max-content_minmax(0,1fr)]'}`}
         >
           {!portraitFailed && (
-            <div className="lg:col-start-1 lg:row-start-1">
+            <div>
               <Reveal variant="fade">
                 <Image
                   alt=""
                   aria-label={t('portraitAlt')}
-                  className="h-auto w-full max-w-sm aspect-auto border-(length:--line-width) border-line lg:max-w-md"
+                  className="mx-auto h-auto w-full max-w-sm aspect-auto border-(length:--line-width) border-line lg:mx-0 lg:max-w-md"
                   data-about-portrait
                   height={1065}
                   onError={() => setPortraitFailed(true)}
@@ -56,15 +56,15 @@ export default function About() {
               </Reveal>
             </div>
           )}
-          <div className={`grid min-w-0 gap-4 ${portraitFailed ? '' : 'lg:col-start-2 lg:row-start-1'}`}>
-            <div className="grid max-w-prose gap-4 text-body">
+          <div className="grid min-w-0 max-w-prose gap-4 text-body">
+            <div className="grid gap-4">
               {PARAGRAPH_KEYS.map((key) => (
                 <Reveal key={key} variant="fade">
-                  <p>{t(`paragraphs.${key}`)}</p>
+                  <p className={key === 'problem' ? 'font-emphasis text-pretty' : 'text-pretty'}>{t(`paragraphs.${key}`)}</p>
                 </Reveal>
               ))}
             </div>
-            <div aria-label={t('intro')} className="flex flex-wrap gap-2" role="list">
+            <div aria-label={t('intro')} className="flex flex-wrap gap-2 border-t-(length:--line-width) border-line pt-3 text-meta" role="list">
               <RevealGroup variant="fade">
                 {VALUE_KEYS.map((key) => (
                   <span key={key} className="block" role="listitem">

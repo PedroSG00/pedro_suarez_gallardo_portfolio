@@ -21,7 +21,7 @@ async function expectInitialState(scene: ReturnType<typeof stackControls>) {
   await expect(scene.canvas).toHaveAttribute('data-stack-scene-mode', '2d');
   await expect(scene.view).not.toBeChecked();
   await expect(allFilter(scene)).toBeChecked();
-  await expect(scene.detail).toContainText(scene.messages.detail.emptyWithDrag);
+  await expect(scene.detail).toContainText(scene.messages.detail.empty);
   await expect(scene.technology('react')).toHaveAttribute('aria-pressed', 'false');
 }
 
@@ -68,7 +68,7 @@ for (const locale of STACK_LOCALES) {
       expect(Number.parseFloat(focusStyle.outlineWidth)).toBeGreaterThan(0);
       expect(focusStyle.outlineColor).not.toBe('rgba(0, 0, 0, 0)');
       await page.keyboard.press('Enter');
-      await expect(detail).toContainText(messages.detail.emptyWithDrag);
+      await expect(detail).toContainText(messages.detail.empty);
       await expect(detail.getByRole('status')).toHaveText(
         messages.detail.feedback.ejected.replace('{name}', messages.technologies.react.name),
       );
@@ -131,7 +131,7 @@ test('animates an ejected technology from the slot back into the canvas', async 
     }),
   }));
   await eject.click();
-  await expect(detail).toContainText(en.stack.detail.emptyWithDrag);
+  await expect(detail).toContainText(en.stack.detail.empty);
   const positions = await sample.evaluate(({ result }) => result);
   await sample.dispose();
   expect(positions.length).toBeGreaterThan(2);

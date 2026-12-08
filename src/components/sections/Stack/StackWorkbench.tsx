@@ -121,11 +121,11 @@ export default function StackWorkbench({
             technologies={technologies}
             filter={filter}
             selectedId={selectedId}
+            slotHint={t('hint')}
             onSelect={onSelect}
             onReceive={onReceive}
             onSceneStatusChange={onSceneStatusChange}
           />}
-          {active && !selectedId && <p data-stack-drawing-note aria-hidden="true">{t('hint')}</p>}
         </div>
         {list}
       </div>

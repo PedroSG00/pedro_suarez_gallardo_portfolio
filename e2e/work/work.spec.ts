@@ -89,7 +89,7 @@ for (const item of LOCALES) {
           });
           const headingSize = await sectionHeading.evaluate((element) =>
             Number.parseFloat(getComputedStyle(element).fontSize));
-          expect(opening.size).toBeLessThanOrEqual(headingSize);
+          expect(opening.size).toBeGreaterThan(headingSize);
           if (width === 1440) {
             expect(opening.contentHeight).toBeLessThanOrEqual(opening.lineHeight + 1);
           }

@@ -22,7 +22,7 @@ export default function NavLinks({ items, ariaLabel, onNavigate, inline = false 
   };
 
   return (
-    <ul aria-label={ariaLabel} className={inline ? 'flex items-center justify-center gap-1' : 'grid gap-1'}>
+    <ul aria-label={ariaLabel} className={inline ? 'flex flex-wrap items-center justify-center' : 'grid divide-y divide-line'}>
       {items
         .filter((item) => item.href && item.label)
         .map((item) => (
@@ -30,7 +30,9 @@ export default function NavLinks({ items, ariaLabel, onNavigate, inline = false 
             <a
               href={item.href}
               onClick={handleClick}
-              className="flex min-h-11 items-center whitespace-nowrap px-3 text-meta underline-offset-4 hover:bg-ink hover:text-surface hover:underline"
+              className={`flex min-h-11 items-center text-meta underline-offset-4 hover:bg-ink hover:text-surface hover:underline ${
+                inline ? 'px-2 lg:px-4' : 'px-2 py-2 font-emphasis'
+              }`}
             >
               {item.label}
             </a>

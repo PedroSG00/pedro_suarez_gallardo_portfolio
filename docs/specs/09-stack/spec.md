@@ -69,7 +69,7 @@ El sistema deberá permitir seleccionar una tecnología y mostrar en el casiller
 
 **Criterios de aceptación (EARS):**
 
-- Cuando se entre sin una selección, el casillero estará vacío de detalle y mostrará una instrucción breve para elegir una carta; no se preseleccionará ninguna tecnología. La instrucción mencionará el arrastre cuando esté disponible.
+- Cuando se entre sin una selección, el inspector indicará que se puede seleccionar una carta; no se preseleccionará ninguna tecnología. Con WebGL, «Arrastra aquí» aparecerá dentro del casillero vacío del canvas, tanto en 2D como en 3D.
 - Cuando se seleccione una carta habilitada, el casillero mostrará la descripción de esa tecnología.
 - Cuando se seleccione otra carta habilitada, el casillero reemplazará la descripción anterior por la nueva.
 - Cuando la escena esté disponible, el detalle aparecerá dentro del marco visual de la escena; en la lista plana seguirá disponible fuera de la escena.

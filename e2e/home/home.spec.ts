@@ -26,11 +26,11 @@ const WORK_TITLE_BY_LOCALE: Record<string, string> = {
 const CONTACT_COPY_BY_LOCALE: Record<string, { title: string; body: string }> = {
   en: {
     title: "Let's build something solid.",
-    body: 'Tell me what you need. Email or LinkedIn, whichever is easier.',
+    body: 'Hiring a web developer or planning a freelance project? Tell me what you need by email or on LinkedIn.',
   },
   es: {
     title: 'Construyamos algo sólido.',
-    body: 'Cuéntame qué necesitas. Por email o LinkedIn, como te resulte más cómodo.',
+    body: '¿Buscas un desarrollador web para tu equipo o para un proyecto freelance? Cuéntame qué necesitas por email o LinkedIn.',
   },
 };
 
@@ -175,10 +175,14 @@ test.describe('home structure', () => {
           actions.last().boundingBox(),
           footer.getByRole('link').first().boundingBox(),
         ]);
-        expect(title?.x).toBeGreaterThan(0);
-        expect(primary?.x).toBe(title?.x);
-        expect(secondary?.y).toBe(primary?.y);
-        expect(footerLink?.x).toBe(title?.x);
+        if (!title || !primary || !secondary || !footerLink) {
+          throw new Error('The hero and footer must have visible bounds');
+        }
+        expect(title.x).toBeGreaterThan(0);
+        expect(footerLink.x).toBeCloseTo(title.x);
+        expect(primary.x + primary.width).toBeCloseTo(title.x + title.width);
+        expect(secondary.x + secondary.width).toBeCloseTo(title.x + title.width);
+        expect(secondary.y).toBeGreaterThanOrEqual(primary.y + primary.height);
       });
 
       test('the footer matches Contact destinations and only announces new tabs to assistive technology', async ({ page }) => {

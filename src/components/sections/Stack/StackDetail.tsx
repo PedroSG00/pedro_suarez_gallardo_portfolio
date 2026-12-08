@@ -22,7 +22,6 @@ export type StackDetailFeedback =
 type Props = {
   technology: StackDetailTechnology | null;
   feedback: StackDetailFeedback | null;
-  canDragCard?: boolean;
   canReceiveTechnology: (id: string) => boolean;
   onReceive: (id: string) => void;
   onEject: () => void;
@@ -39,7 +38,6 @@ function getDraggedTechnologyId(event: DragEvent<HTMLElement>): string | null {
 export default function StackDetail({
   technology,
   feedback,
-  canDragCard = false,
   canReceiveTechnology,
   onReceive,
   onEject,
@@ -137,7 +135,7 @@ export default function StackDetail({
       ) : (
         <div data-stack-detail-empty-state>
           <Cube aria-hidden="true" focusable="false" width={32} height={32} />
-          <p data-stack-detail-empty>{t(canDragCard ? 'detail.emptyWithDrag' : 'detail.empty')}</p>
+          <p data-stack-detail-empty>{t('detail.empty')}</p>
         </div>
       )}
       {feedbackMessage && <p role="status">{feedbackMessage}</p>}

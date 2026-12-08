@@ -4,15 +4,15 @@ import {expect, it} from "vitest";
 it.each([
   {
     locale: "en",
-    title: "Pedro Suárez Gallardo — Full-stack developer",
+    title: "Pedro Suárez Gallardo — Full-stack web developer",
     description:
-      "I build real-time, data-heavy web products with React, TypeScript and Node.js. Portfolio and contact.",
+      "Frontend development with React and TypeScript, backend with Node.js. Get in touch about web development roles or freelance projects.",
   },
   {
     locale: "es",
-    title: "Pedro Suárez Gallardo — Desarrollador full-stack",
+    title: "Pedro Suárez Gallardo — Desarrollador web full-stack",
     description:
-      "Construyo productos web en tiempo real y con muchos datos con React, TypeScript y Node.js. Portfolio y contacto.",
+      "Desarrollo frontend con React y TypeScript y backend con Node.js. Hablemos de puestos de desarrollo web o proyectos freelance.",
   },
 ])("provides the approved SEO title and description in $locale", ({locale, title, description}) => {
   const messages: {seo?: unknown} = JSON.parse(

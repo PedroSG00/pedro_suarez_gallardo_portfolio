@@ -14,7 +14,7 @@ export default function Work() {
   return (
     <Section id="work" labelledBy="work-heading">
       <SectionHeading id="work-heading" index="02" label={navigation('experience')} />
-      <div data-work-content className="relative mx-auto grid max-w-[calc(var(--grid-max-width)+2*var(--grid-gutter))] px-(--grid-gutter) pb-12 wrap-anywhere">
+      <div data-work-content className="grid pb-14 wrap-anywhere md:pb-16">
         <Heading level={3}>{t('title')}</Heading>
         <ol role="list" className="grid list-none">
           {WORK_ENTRIES.map(({ id, technologies, icon: Icon }, index) => (
@@ -26,10 +26,10 @@ export default function Work() {
               <Reveal>
                 <div data-work-composition>
                   <div className="flex items-center gap-3">
-                    <Icon role="img" aria-hidden="true" focusable="false" className="size-8 shrink-0" />
                     <span data-work-number aria-hidden="true" className="tabular-nums">
                       {String(index + 1).padStart(2, '0')}
                     </span>
+                    <Icon role="img" aria-hidden="true" focusable="false" className="size-6 shrink-0" />
                   </div>
                   <Heading level={4}>{t(`items.${id}.title`)}</Heading>
                   <div data-work-details className="grid min-w-0 gap-4">

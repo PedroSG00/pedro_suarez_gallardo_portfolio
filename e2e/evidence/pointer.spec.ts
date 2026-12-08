@@ -277,7 +277,7 @@ for (const mobile of [false, true]) {
           } else {
             await page.mouse.move(start.x, start.y);
             await page.mouse.down();
-            await expect(detail).toContainText(messages.detail.emptyWithDrag);
+            await expect(detail).toContainText(messages.detail.empty);
             await page.mouse.move(slot.x, slot.y, { steps: 4 });
             await expect(canvas).toHaveAttribute('data-stack-drop-active', 'true');
             await page.mouse.move(-1, -1, { steps: 4 });
@@ -287,7 +287,7 @@ for (const mobile of [false, true]) {
             message: 'Releasing outside the slot restores the original composition',
           }).toEqual(initial);
           await expect(canvas).toHaveAttribute('data-stack-drop-active', 'false');
-          await expect(detail).toContainText(messages.detail.emptyWithDrag);
+          await expect(detail).toContainText(messages.detail.empty);
         });
       });
     }

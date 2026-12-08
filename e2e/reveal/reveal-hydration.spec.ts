@@ -14,11 +14,9 @@ async function expectStaticReveals(page: Page): Promise<void> {
 
 async function placeBlock(page: Page, block: Locator, top: number): Promise<number> {
   await block.evaluate((node, viewportTop) => {
-    // Ignore any animated translation when locating the document-space edge.
-    let documentTop = 0;
-    for (let element = node as HTMLElement | null; element; element = element.offsetParent as HTMLElement | null) {
-      documentTop += element.offsetTop;
-    }
+    // Keep fractional layout coordinates and remove the current reveal translation.
+    const translation = new DOMMatrixReadOnly(getComputedStyle(node).transform).m42;
+    const documentTop = node.getBoundingClientRect().top + window.scrollY - translation;
     window.scrollTo({ top: documentTop - viewportTop, behavior: 'instant' });
   }, top);
   await expect.poll(async () => Math.abs(await block.evaluate((node) => node.getBoundingClientRect().top) - top)).toBeLessThan(1);

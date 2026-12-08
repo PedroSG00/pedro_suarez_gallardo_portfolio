@@ -1,5 +1,5 @@
 import { useLocale, useTranslations } from 'next-intl';
-import Heading from '@/components/ui/Heading/Heading';
+import { Mail } from 'iconoir-react';
 import Link from '@/components/ui/Link/Link';
 import Reveal from '@/components/ui/Reveal/Reveal';
 import Section from '@/components/ui/Section/Section';
@@ -12,6 +12,7 @@ export default function Contact() {
   const locale = useLocale() as Locale;
   const t = useTranslations('contact');
   const tShared = useTranslations('shared');
+  const domainStart = SITE.email.indexOf('@');
   const links = buildContactLinks(locale, 'contact', SITE, {
     email: t('email'),
     linkedin: t('linkedin'),
@@ -24,10 +25,10 @@ export default function Contact() {
     <Section id="contact" labelledBy="contact-heading">
       <Reveal variant="clip" isLastSection>
         <SectionHeading id="contact-heading" index="04" label={t('intro')} />
-        <div className="relative mx-auto grid max-w-[calc(var(--grid-max-width)+2*var(--grid-gutter))] gap-4 px-(--grid-gutter) pb-12 wrap-anywhere">
-          <Heading level={3}>{t('title')}</Heading>
-          <p className="max-w-prose text-body">{t('body')}</p>
-          <ul className="flex flex-wrap gap-2">
+        <div className="grid gap-5 pb-10 wrap-anywhere md:gap-6 md:pb-12">
+          <h3 className="max-w-[22ch] text-title-lg text-balance">{t('title')}</h3>
+          <p className="max-w-prose text-body text-pretty">{t('body')}</p>
+          <ul className="flex flex-wrap gap-2 md:gap-3">
             {links.map(({ channel, label, href, target }) => {
               const isEmail = channel === 'email';
 
@@ -36,12 +37,15 @@ export default function Contact() {
                   <Link
                     href={href}
                     target={target}
-                    className={isEmail ? 'w-full transition-none focus-visible:bg-ink focus-visible:text-surface' : undefined}
+                    className={isEmail ? 'w-full justify-between px-3 py-4 transition-none focus-visible:bg-ink focus-visible:text-surface sm:px-6' : undefined}
                   >
                     {isEmail ? (
                       <span className="grid min-w-0 gap-2 wrap-anywhere">
-                        <span>{label}</span>{' '}
-                        <span className="text-title">{SITE.email}</span>
+                        <span className="flex items-center gap-2">
+                          <Mail aria-hidden="true" className="size-4 shrink-0" />
+                          {label}
+                        </span>{' '}
+                        <span className="text-title">{SITE.email.slice(0, domainStart)}<wbr />{SITE.email.slice(domainStart)}</span>
                       </span>
                     ) : label}
                   </Link>

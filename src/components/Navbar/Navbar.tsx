@@ -286,12 +286,12 @@ export default function Navbar({
       className="sticky top-0 z-(--nav-z) border-b-(length:--line-width) border-line bg-surface text-ink transition-transform duration-(--duration-state) data-hidden:-translate-y-full motion-reduce:transition-none print:hidden"
       data-hidden={visibility === 'hidden' ? '' : undefined}
     >
-      <div className="mx-auto flex min-h-(--nav-height) max-w-[calc(var(--grid-max-width)+2*var(--grid-gutter))] flex-wrap items-center gap-1 px-2 md:flex-nowrap md:gap-3 md:px-(--grid-gutter)">
+      <div className="mx-auto flex min-h-(--nav-height) max-w-[calc(var(--grid-max-width)+2*var(--grid-gutter))] flex-wrap items-center gap-1 px-3 md:grid md:grid-cols-[1fr_auto_1fr] md:gap-3 md:px-(--grid-gutter)">
         <div className="mr-auto flex min-w-0 items-center">
           <Logo href={homePath} src="/logo.svg" alt={site.name} onClick={handleIdentityClick} />
         </div>
 
-        <nav aria-label={navLabel} className="hidden flex-1 md:block">
+        <nav aria-label={navLabel} className="hidden md:block">
           <NavLinks
             items={sectionItems}
             ariaLabel={navLabel}
@@ -300,7 +300,7 @@ export default function Navbar({
           />
         </nav>
 
-        <div className="flex shrink-0 items-center gap-1 md:gap-2">
+        <div className="flex shrink-0 items-center gap-1 md:justify-self-end md:gap-2">
           <ThemeControl label={themeToggleLabel} />
           <LanguageSwitch
             locale={currentLocale}
@@ -327,7 +327,7 @@ export default function Navbar({
                 <path className="hidden group-open:block" d="m5 5 14 14M19 5 5 19" />
               </svg>
             </summary>
-            <nav data-menu-panel aria-label={navLabel} className="absolute inset-x-0 top-full max-h-[calc(100dvh-var(--nav-height))] overflow-y-auto overscroll-contain border-b-(length:--line-width) border-line bg-surface px-(--grid-gutter) py-3">
+            <nav data-menu-panel aria-label={navLabel} className="absolute inset-x-0 top-full max-h-[calc(100dvh-var(--nav-height))] overflow-y-auto overscroll-contain border-b-(length:--line-width) border-line bg-surface px-(--grid-gutter) py-2">
               <NavLinks items={sectionItems} ariaLabel={navLabel} onNavigate={handleNavigate} />
             </nav>
           </details>

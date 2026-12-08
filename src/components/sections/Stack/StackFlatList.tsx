@@ -199,7 +199,6 @@ export default function StackFlatList() {
         detail={interactive && (
           <StackDetail
             technology={selectedDetail}
-            canDragCard={sceneActive && !listOpen}
             feedback={feedback}
             canReceiveTechnology={isTechnologyEnabled}
             onReceive={handleReceive}

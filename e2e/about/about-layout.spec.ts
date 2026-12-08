@@ -8,7 +8,7 @@ import {
   openAbout,
 } from './about-helpers';
 
-test('About lays out the statement above the portrait and biography on desktop, with the portrait first on mobile', async ({
+test('About aligns the portrait and biography on desktop and centers the portrait above the copy on smaller screens', async ({
   page,
 }) => {
   const about = await openAbout(page, 'en', { reducedMotion: 'reduce' });
@@ -40,12 +40,15 @@ test('About lays out the statement above the portrait and biography on desktop, 
   });
   expect(charactersPerLine).toBeLessThanOrEqual(65.1);
 
-  await page.setViewportSize({ width: 390, height: 844 });
-  const [mobileHeadline, mobilePhoto, mobileFirst, mobileLast, mobileTags] = await bounds();
-  expect(mobileHeadline.bottom).toBeLessThan(mobileFirst.top);
-  expect(mobileHeadline.bottom).toBeLessThan(mobilePhoto.top);
-  expect(mobilePhoto.bottom).toBeLessThan(mobileFirst.top);
-  expect(mobileLast.bottom).toBeLessThan(mobileTags.top);
+  for (const width of [768, 390]) {
+    await page.setViewportSize({ width, height: 844 });
+    const [compactHeadline, compactPhoto, compactFirst, compactLast, compactTags] = await bounds();
+    expect(compactHeadline.bottom).toBeLessThan(compactPhoto.top);
+    expect(compactPhoto.left + compactPhoto.width / 2)
+      .toBeCloseTo(compactHeadline.left + compactHeadline.width / 2);
+    expect(compactPhoto.bottom).toBeLessThan(compactFirst.top);
+    expect(compactLast.bottom).toBeLessThan(compactTags.top);
+  }
 });
 
 const VIEWPORTS = [

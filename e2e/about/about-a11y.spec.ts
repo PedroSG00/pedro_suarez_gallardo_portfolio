@@ -63,7 +63,10 @@ for (const { locale, messages } of ABOUT_LOCALES) {
         const readingEnd = (geometry.viewportHeight - 4) / (geometry.viewportHeight + geometry.height);
         const boundaries = Array.from({ length: wordCount - 1 }, (_, index) => (index + 1) / wordCount)
           .flatMap((boundary) => [boundary - 0.005, boundary + 0.005]);
-        const checkpoints = [-0.002, 0.05, 0.21, 0.5, readingEnd, 0.99, 1.002, ...boundaries]
+        // The before/after samples already bracket each word boundary. Keep
+        // the general reading sample away from a boundary that can round to
+        // different device pixels in the scroll timeline and DOM geometry.
+        const checkpoints = [-0.002, 0.05, 0.21, 0.51, readingEnd, 0.99, 1.002, ...boundaries]
           .sort((first, second) => first - second);
 
         for (const progress of [...checkpoints, ...checkpoints.slice(0, -1).reverse()]) {

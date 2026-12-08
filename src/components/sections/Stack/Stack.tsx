@@ -13,10 +13,7 @@ export default function Stack() {
       <Reveal variant="fade">
         <SectionHeading id="stack-heading" index="03" label={navigation('stack')} />
       </Reveal>
-      <div
-        data-stack-content
-        className="relative mx-auto grid max-w-[calc(var(--grid-max-width)+2*var(--grid-gutter))] gap-6 px-(--grid-gutter) pb-12"
-      >
+      <div data-stack-content className="grid min-w-0 pb-14 md:pb-16">
         <StackFlatList />
       </div>
     </Section>

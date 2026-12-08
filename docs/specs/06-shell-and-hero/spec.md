@@ -128,7 +128,7 @@ Esta spec decide qué se ve y qué se garantiza; la arquitectura y los valores d
 ### RF-10 — Contorno y parallax
 
 - Cuando el usuario haga scroll desde arriba, el sistema transforme el nombre de relleno a contorno y complete el contorno al salir el hero de la pantalla.
-- El relleno permanece sólido durante el primer 80 % de la salida y se vuelve transparente solo en el tramo final; la transición no deja fragmentos ni artefactos de rasterizado.
+- El relleno permanece sólido durante al menos el primer 80 % de la salida y se vuelve transparente solo en el tramo final; la transición no deja fragmentos ni artefactos de rasterizado.
 - Mientras el hero esté en pantalla, el sistema desplace el nombre verticalmente como máximo un 20 % de la altura del hero.
 - El sistema mantenga el nombre dentro del hero, sin solaparse con el resto del contenido del hero ni con el contenido siguiente, y revierta el efecto al volver arriba.
 - El sistema mantenga el nombre legible con contraste AA para texto grande (3:1) en ambos temas, medido sobre la silueta del trazo.

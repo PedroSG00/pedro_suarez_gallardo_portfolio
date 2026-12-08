@@ -131,7 +131,8 @@ for (const locale of STACK_LOCALES) {
       await expect(view.locator('svg')).toBeVisible();
       await expect(list.locator('svg')).toBeVisible();
       await expect(detail).toBeVisible();
-      await expect(frame.locator('[data-stack-drawing-note]')).toHaveText(copy.cad.hint);
+      await expect(detail).toContainText(copy.detail.empty);
+      await expect(detail).not.toContainText(copy.cad.hint);
 
       const all = filters.getByRole('radio', { name: copy.filters.all, exact: true });
       const filterBox = await all.locator('xpath=..').boundingBox();
@@ -165,7 +166,6 @@ for (const locale of STACK_LOCALES) {
       await expect(detail).toBeVisible();
       await technology('react').click();
       await expect(detail).toContainText(copy.technologies.react.description);
-      await expect(frame.locator('[data-stack-drawing-note]')).toHaveCount(0);
       await expect(eject.locator('svg')).toBeVisible();
       await list.click();
       await expect(list).toHaveAttribute('aria-expanded', 'false');
@@ -261,14 +261,13 @@ for (const locale of STACK_LOCALES) {
       }
 
       await eject.click();
-      await expect(detail).toContainText(copy.detail.emptyWithDrag);
+      await expect(detail).toContainText(copy.detail.empty);
       await expect.poll(() =>
         page.evaluate(() => document.documentElement.scrollWidth),
       ).toBeLessThanOrEqual(320);
       expect(await detail.evaluate((element) =>
         element.scrollWidth <= element.clientWidth,
       )).toBe(true);
-      await expect(frame.locator('[data-stack-drawing-note]')).toHaveText(copy.cad.hint);
     });
   });
 }

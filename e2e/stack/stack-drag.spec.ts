@@ -14,7 +14,7 @@ for (const locale of STACK_LOCALES) {
     }) => {
       const { stack, detail, canvas, eject } = await openStackScene(page, locale);
       const at = await canvasCoordinates(canvas);
-      await expect(detail).toContainText(text.emptyWithDrag);
+      await expect(detail).toContainText(text.empty);
       await expect(stack.getByText(cad.slot.replace('{name}', cad.empty), { exact: true })).toBeVisible();
       const move = async (point: Point) => page.mouse.move(at(point).x, at(point).y, { steps: 4 });
       const initialReact = (await readStackCardBounds(canvas)).react;
